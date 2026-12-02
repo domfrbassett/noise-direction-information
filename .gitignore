@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+data/
+results/matrices.npz
+results/stage2_sh/filters/
+results/stage2_sh/spectra_nder120/parts/
+results/**/.err_*

@@ -1,0 +1,12 @@
+numpy>=2.0
+scipy>=1.13
+pandas>=2.2
+h5py>=3.10
+matplotlib>=3.9
+scikit-learn>=1.5
+pyfar>=0.7
+spharpy>=1.0
+plotly>=5.20
+pillow>=10.0
+playwright>=1.45
+bayesian_listener @ git+https://github.com/robaru/bayesian_listener@v0.3.0
