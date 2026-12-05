@@ -2,7 +2,8 @@
 
 Medians over heads at the directions of the behavioural data, ratios as medians of per-head ratios, information
 shares of the spectral, ILD and ITD cues, over the 34 listeners with each listener's own spectral noise constant
-("own") and with 1.25 dB.
+("own") and with 1.25 dB. Agreement of the Fisher thresholds with the exact thresholds over every head, direction and
+ray axis, with each listener's own spectral noise, and the cells where they differ by more than a factor of two.
 Usage: python -m stages.stage3_summary
 Output: results/stage3_sh_summary.json, results/stage3_sh_maps.npz (stage3_ with DTF_FIELD=bary)
 """
@@ -87,6 +88,26 @@ def summarise(heads):
     return out
 
 
+def agreement(heads, di=1, factor=2.0):
+    """Ratio of Fisher to exact thresholds at the middle delta over heads, directions and ray axes; cells outside
+    [1 / factor, factor]."""
+    own = listeners.sigma_mon()
+    ratios, cells = [], []
+    for sid in heads:
+        z = np.load(STAGE / f"{sid:04d}.npz")
+        q, e, _ = head_thresholds(z, own[sid])
+        for k in RAYS:
+            r = q[k][:, di] / e[k]
+            ratios.append(r[np.isfinite(r)])
+            for n in np.where((r < 1 / factor) | (r > factor))[0]:
+                cells.append({"head": int(sid), "az": float(z["az"][n]), "el": float(z["el"][n]), "axis": k,
+                              "fisher_deg": float(q[k][n, di]), "exact_deg": float(e[k][n])})
+    r = np.concatenate(ratios)
+    return {"delta": float(z["deltas"][di]), "smon": "own", "n": int(r.size),
+            "ratio_percentiles": {str(p): float(np.percentile(r, p)) for p in (1, 5, 25, 50, 75, 95, 99)},
+            "factor": factor, "n_outside": len(cells), "outside": cells}
+
+
 def maps(heads, di=1):
     """Median threshold maps at the middle delta and from the exact contour, each listener's own spectral noise."""
     own = listeners.sigma_mon()
@@ -102,7 +123,7 @@ def maps(heads, di=1):
 def main():
     heads = list(hrtf.LISTENERS_34)
     assert all((STAGE / f"{s:04d}.npz").exists() for s in heads)
-    summary = {"n_heads": len(heads), "all": summarise(heads)}
+    summary = {"n_heads": len(heads), "all": summarise(heads), "fisher_vs_exact": agreement(heads)}
     (RES / f"{TAG}_summary.json").write_text(json.dumps(summary, indent=1))
     maps(heads)
 
