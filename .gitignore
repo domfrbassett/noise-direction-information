@@ -5,3 +5,6 @@ results/matrices.npz
 results/stage2_sh/filters/
 results/stage2_sh/spectra_nder120/parts/
 results/**/.err_*
+results/stage2_sh/tokens.mat
+results/stage2_sh/verhulst_nder*/*_test.mat
+results/stage2_sh/verhulst_nder*/parts/

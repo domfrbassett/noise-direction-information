@@ -105,6 +105,18 @@ python -m stages.stage2_heads         # comparison with stages 1 and 3 of the sa
 `matlab/stage2_run.m` runs the same jobs in MATLAB with a parallel pool. `matlab/check_heinz2001.m` is the check of the
 nerve model against Heinz et al. (2001).
 
+The same stage with the periphery model of Verhulst et al. (2018) in place of the Zilany model: the same ear filters,
+tokens, channels, window and estimator, tokens run in parallel. The model is not distributed here; `VERHULST_DIR` is its
+folder (v1.2, with `tridiag.so` built and `Poles.zip` unpacked). The tokens are written once by Octave or MATLAB, so
+that both models receive identical ones.
+
+```
+octave-cli --eval "addpath('matlab'); stage2_tokens('results/stage2_sh/filters/0001.mat', 280, 'results/stage2_sh/tokens.mat')"
+VERHULST_DIR=... python -m stages.heinz2001_verhulst
+VERHULST_DIR=... python -m stages.stage2_verhulst 1 1 --workers 20      # head P0001, front
+python -m stages.stage2_summary stage2_sh/verhulst_nder40
+```
+
 **Stage 3, the cues.**
 
 ```
@@ -173,6 +185,8 @@ python -m observer.pointing_targets
 | `stage1_sh/<sid>.npz` | Stage-1 Fisher matrices, 34 heads, 192 directions; three steps, three noise levels, five versions (spectrum known, level roved, band gains roved at 5, 10, 20 dB), both ears and each ear; per-band matrices |
 | `stage2_sh/spectra_nder40/<sid>_<k>.mat` | Stage-2 timing information per band, spike counts for the rate code, and estimation checks; six heads, front (k = 1) and 90 deg azimuth (k = 7) |
 | `stage2_sh/spectra_nder120/` | The same with 120 derivative tokens, two heads, front |
+| `stage2_sh/verhulst_nder40/` | Stage 2 with the Verhulst et al. (2018) model, same fields |
+| `heinz2001_verhulst.json` | Tone frequency and level JNDs of the Verhulst et al. (2018) model |
 | `stage3_sh/<sid>.npz` | Stage-3 Gram matrices per cue family (noise applied afterwards) and squared cue distances along rays, 34 heads, 192 directions |
 | `listener_fits.csv` | Fitted parameters of the 34 listeners |
 | `observer/P####.npz` | The localisation observer: Fisher matrix, MAP responses, covariances and bias Jacobians at 96 directions (the ML responses are not stored) |
@@ -203,6 +217,9 @@ J Audio Eng Soc 71(5):241-253
 
 Heinz MG, Colburn HS, Carney LH (2001) Evaluating auditory performance limits: I. One-parameter discrimination using
 a computational model for the auditory nerve. Neural Comput 13:2273-2316
+
+Verhulst S, Altoè A, Vasilkov V (2018) Computational modeling of the human auditory periphery: auditory-nerve
+responses, evoked potentials and hearing loss. Hear Res 360:55-75
 
 Zilany MSA, Bruce IC, Carney LH (2014) Updated parameters and expanded simulation options for a model of the auditory
 periphery. J Acoust Soc Am 135:283-286
