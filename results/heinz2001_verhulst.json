@@ -64,59 +64,59 @@
  "frequency": [
   {
    "f_hz": 246.0199886930856,
-   "all_information_hz": 0.008955227666143952,
-   "rate_place_hz": 0.3746506366670676,
-   "all_information_weber": 3.640040678692885e-05,
-   "rate_place_weber": 0.0015228463291023521
+   "all_information_hz": 0.008972912663117182,
+   "rate_place_hz": 0.374638314439495,
+   "all_information_weber": 3.6472291177571975e-05,
+   "rate_place_weber": 0.0015227962428161197
   },
   {
    "f_hz": 492.5189662216155,
-   "all_information_hz": 0.0057306152600369595,
-   "rate_place_hz": 0.6122676353169738,
-   "all_information_weber": 1.1635318948221768e-05,
-   "rate_place_weber": 0.001243135142620022
+   "all_information_hz": 0.005737195493518913,
+   "rate_place_hz": 0.6127667049044133,
+   "all_information_weber": 1.1648679313879224e-05,
+   "rate_place_weber": 0.0012441484428615704
   },
   {
    "f_hz": 963.4442336375092,
-   "all_information_hz": 0.006885132661806705,
-   "rate_place_hz": 1.1510853046791607,
-   "all_information_weber": 7.146373834022239e-06,
-   "rate_place_weber": 0.001194760697599702
+   "all_information_hz": 0.006898271763803836,
+   "rate_place_hz": 1.154771419832305,
+   "all_information_weber": 7.1600114702635445e-06,
+   "rate_place_weber": 0.0011985866742618145
   },
   {
    "f_hz": 1909.559990104818,
-   "all_information_hz": 0.014352836904478911,
-   "rate_place_hz": 2.096456985173107,
-   "all_information_weber": 7.516305839488743e-06,
-   "rate_place_weber": 0.0010978743773627294
+   "all_information_hz": 0.014380264569459579,
+   "rate_place_hz": 2.075953019147384,
+   "all_information_weber": 7.530669182417374e-06,
+   "rate_place_weber": 0.0010871368429925222
   },
   {
    "f_hz": 3012.1435349336207,
-   "all_information_hz": 0.031866023950461404,
-   "rate_place_hz": 2.4789493283131376,
-   "all_information_weber": 1.0579185082281825e-05,
-   "rate_place_weber": 0.0008229851265596368
+   "all_information_hz": 0.03194336071333533,
+   "rate_place_hz": 2.4863839789561597,
+   "all_information_weber": 1.0604860074850077e-05,
+   "rate_place_weber": 0.0008254533524448903
   },
   {
    "f_hz": 3893.894741886261,
-   "all_information_hz": 0.05750086624571043,
-   "rate_place_hz": 3.105411009147603,
-   "all_information_weber": 1.4766928758288969e-05,
-   "rate_place_weber": 0.0007975076921682005
+   "all_information_hz": 0.05777768826834455,
+   "rate_place_hz": 3.0711024181991644,
+   "all_information_weber": 1.4838020054018248e-05,
+   "rate_place_weber": 0.0007886968245863463
   },
   {
    "f_hz": 6860.887113149549,
-   "all_information_hz": 0.24998484453292538,
-   "rate_place_hz": 6.279831838920327,
-   "all_information_weber": 3.643622762044946e-05,
-   "rate_place_weber": 0.0009153090169468648
+   "all_information_hz": 0.28257637938624003,
+   "rate_place_hz": 6.217602120386814,
+   "all_information_weber": 4.1186565924493244e-05,
+   "rate_place_weber": 0.000906238802336535
   },
   {
    "f_hz": 10019.338142096112,
-   "all_information_hz": 0.8551587347398987,
-   "rate_place_hz": 9.31825710529362,
-   "all_information_weber": 8.535082084384007e-05,
-   "rate_place_weber": 0.0009300272106939969
+   "all_information_hz": 2.137664303333809,
+   "rate_place_hz": 8.603917191591785,
+   "all_information_weber": 0.00021335384363887689,
+   "rate_place_weber": 0.0008587310927697454
   }
  ],
  "level": [

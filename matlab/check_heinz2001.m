@@ -4,7 +4,8 @@ function out = check_heinz2001(amt_root, outfile)
 %   from 125 Hz (the model's lower limit; 100 Hz in Heinz et al.) to 10 kHz uniform on the human cochlear map
 %   (Greenwood, 1990), 12,200 fibres shared equally, 7 spikes/s added to every rate, window from onset to 25 ms
 %   after offset, 100-kHz sampling. JNDs at d' = 1 from all-information (r(t)) and rate-place (mean rate) Fisher
-%   information. Frequency: 40 dB SPL, 200 ms, tones at model CFs. Level: 970 Hz, 500 ms. 20-ms ramps.
+%   information. Frequency: 40 dB SPL, 200 ms, tones at model CFs. Level: 970 Hz, 500 ms. 20-ms ramps. Central
+%   differences of 0.1 Hz and 0.01 dB.
 
 if ~isempty(amt_root)
     addpath(fullfile(amt_root, 'modelstages'), fullfile(amt_root, 'mex'));
@@ -22,7 +23,7 @@ out.freq = zeros(numel(targets), 3);
 for k = 1:numel(targets)
     [~, i] = min(abs(cf - targets(k)));
     f = cf(i);
-    [ai, rp] = jnd(@(ff) tone(ff, 40, 0.2, fs), f, 0.01, cf, nfib, fs);
+    [ai, rp] = jnd(@(ff) tone(ff, 40, 0.2, fs), f, 0.1, cf, nfib, fs);
     out.freq(k, :) = [f ai rp];
     fprintf('f %.0f Hz: AI %.3g Hz, RP %.3g Hz\n', f, ai, rp);
 end
