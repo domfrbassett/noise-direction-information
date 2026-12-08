@@ -1,0 +1,343 @@
+location,text,printed,stored,source,in_paper,rounds_to_printed
+"abstract, 3.1",thresholds of $0.00048^\circ$ in azimuth,0.00048,0.000475,stage1_sh_summary.json cells/delta1_noise+0_spectrum10/horizontal_az/0,True,True
+"abstract, 3.1",and $0.0034^\circ$ in elevation,0.0034,0.00341,stage1_sh_summary.json cells/delta1_noise+0_spectrum10/median_el_front/0,True,True
+3.1,$0.0048^\circ$ in azimuth at,0.0048,0.00478,stage1_sh_summary.json cells/delta1_noise+0_spectrum10/horizontal_az/90,True,True
+3.1,and $0.00092^\circ$ along,0.00092,0.000917,stage1_sh_summary.json cells/delta1_noise+0_spectrum10/front_oblique60,True,True
+"3.1, Table 1",9.95,9.95,9.95,stage1_sh_summary.json cells/delta1_noise+0_spectrum10/ratios/az90_az0,True,True
+"3.1, Table 1",7.21,7.21,7.21,stage1_sh_summary.json cells/delta1_noise+0_spectrum10/ratios/vert_horiz_front,True,True
+"3.1, Table 1",1.93,1.93,1.93,stage1_sh_summary.json cells/delta1_noise+0_spectrum10/ratios/oblique60_horiz_front,True,True
+"3.1, Table 1",1.67,1.67,1.67,stage1_sh_summary.json cells/delta1_noise+0_spectrum10/ratios/az45_az0,True,True
+3.1,change by less than 1\%,1,0.627615,"stage1 summary, delta 0.5 against 1 (bound)",True,True
+3.1,by at most 2.5\%,2.5,2.51046,"stage1 summary, delta 2 against 1, largest change",True,True
+3.1,carries 0.0007\% of the information,0.0007,0.000679,stage1_sh_summary.json cells/delta1_noise+0_known/monaural_share_front/az,True,True
+3.1,and 0.04\% of that in elevation,0.04,0.0381,known/monaural_share_front/el,True,True
+3.1,(0.0001\%,0.0001,0.000134,spectrum20/monaural_share_front/az,True,True
+3.1,and 0.01\% with band gains,0.01,0.0111,spectrum20/monaural_share_front/el,True,True
+3.1,0.004\%,0.004,0.00382,delta1_noise-10_known monaural el,True,True
+3.1,0.04\%,0.04,0.0381,delta1_noise+0_known monaural el,True,True
+3.1,0.37\%,0.37,0.374,delta1_noise+10_known monaural el,True,True
+3.1,changes by 2\%,2,2.13904,"one-ear information, noise -10 against +10 dB",True,True
+3.1,and 6\% in azimuth,6,6.35659,"one-ear information, noise -10 against +10 dB",True,True
+3.1,99.8\% in azimuth,99.8,99.8,stage1_sh_maps.json bands/front/azimuth,True,True
+3.1,99.7\% in,99.7,99.72,stage1_sh_maps.json bands/front/elevation,True,True
+2.2,1.000,1.000,1.00017,"stage1_sh, delta 1 / delta 0.5 thresholds, median",True,True
+2.2,1.010,1.010,1.00957,"the same, 99th percentile",True,True
+2.2,1.001,1.001,1.00069,"stage1_sh, delta 1 / delta 0.5 thresholds, median",True,True
+2.2,1.018,1.018,1.01752,"the same, 99th percentile",True,True
+2.2,"in 5 of the 13\,056",5,5,"the same, cases beyond 25%",True,True
+2.2,1.18~dB,1.18,1.17567,"field_cv_ring.npz, order 35, lambda 1e-3, held-out rings -30 to 60 deg",True,True
+2.2,2.88~dB,2.88,2.88386,"field_cv_ring.npz, order 35, lambda 1e-3, held-out rings -30 to 60 deg",True,True
+2.2,10.4~\textmu s,10.4,10.4178,"field_cv_ring.npz, order 35, lambda 1e-3, held-out rings -30 to 60 deg",True,True
+2.2,1.28~dB,1.28,1.2798,"field_cv_ring.npz, order 35, lambda 1e-3, held-out rings -30 to 60 deg",True,True
+2.2,2.95~dB,2.95,2.95207,"field_cv_ring.npz, order 35, lambda 1e-3, held-out rings -30 to 60 deg",True,True
+2.2,11.7~\textmu s,11.7,11.7269,"field_cv_ring.npz, order 35, lambda 1e-3, held-out rings -30 to 60 deg",True,True
+2.2,0.42~dB,0.42,0.42328,"field_cv_random_high.npz, order 35",True,True
+2.2,2.09~dB,2.09,2.08929,"field_cv_random_high.npz, order 35",True,True
+2.2,3.1~\textmu s,3.1,3.11412,"field_cv_random_high.npz, order 35",True,True
+2.2,0.32~dB,0.32,0.320306,"field_cv_random_high.npz, order 35",True,True
+2.2,2.01~dB,2.01,2.00673,"field_cv_random_high.npz, order 35",True,True
+2.2,2.7~\textmu s,2.7,2.66308,"field_cv_random_high.npz, order 35",True,True
+2.2,(0.29~dB,0.29,0.294531,"field_cv_random_high.npz, order 35",True,True
+2.2,2.02~dB and 1.8,2.02,2.02494,"field_cv_random_high.npz, order 35",True,True
+2.2,1.8~\textmu s),1.8,1.78209,"field_cv_random_high.npz, order 35",True,True
+2.1,1.48,1.48,1.48137,"order_sweep, median cv_rms, order 6",True,True
+2.1,0.96,0.96,0.95562,"order_sweep, median cv_rms, order 20",True,True
+2.1,1.07,1.07,1.06838,"order_sweep, median cv_rms, order 30",True,True
+2.1,0.99,0.99,0.987337,"order_sweep, median cv_rms, order 44",True,True
+2.1,at $4.3$ to,4.3,4.2558,"order_sweep, exact elevation threshold in front, orders 15-44, min",True,True
+2.1,"$4.5^\circ$, and",4.5,4.52883,"the same, max",True,True
+2.1,($4.1^\circ$ at order 30,4.1,4.12318,"order_sweep, exact azimuth threshold at 90 deg",True,True
+2.1,$3.7^\circ$ at order 44,3.7,3.6745,"the same, order 44",True,True
+2.1,$10.4^\circ$,10.4,10.4495,"order_sweep, Fisher elevation threshold in front, order 6",True,True
+2.4,0.0027--0.0042~Hz,0.0027,0.00266597,"heinz2001_zilany.mat freq, all-information, below 2 kHz",True,True
+2.4,0.0027--0.0042~Hz,0.0042,0.00419295,"the same, max",True,True
+2.4,to 1.9~Hz at 10~kHz,1.9,1.90526,"heinz2001_zilany.mat freq, 10 kHz",True,True
+2.4,0.06--0.24\%,0.06,0.0607923,"heinz2001_zilany.mat rate-place Weber fraction, min",True,True
+2.4,0.06--0.24\%,0.24,0.237073,"the same, max",True,True
+2.4,0.054,0.054,0.0540053,"heinz2001_zilany.mat level 20 dB, all-information",True,True
+2.4,0.032,0.032,0.0322334,"heinz2001_zilany.mat level 40 dB, all-information",True,True
+2.4,0.17,0.17,0.165845,"heinz2001_zilany.mat level 20 dB, rate-place",True,True
+2.4,0.11,0.11,0.114044,"heinz2001_zilany.mat level 40 dB, rate-place",True,True
+2.4,0.006--0.014~Hz,0.006,0.0057372,"heinz2001_verhulst.json frequency, below 2 kHz",True,True
+2.4,0.006--0.014~Hz,0.014,0.0143803,"the same, max",True,True
+2.4,rising to 2.1~Hz,2.1,2.13766,"heinz2001_verhulst.json frequency, 10 kHz",True,True
+2.4,0.08--0.15\%,0.08,0.0788697,"heinz2001_verhulst.json rate-place Weber, min",True,True
+2.4,0.08--0.15\%,0.15,0.15228,"the same, max",True,True
+2.4,0.15,0.15,0.150714,"heinz2001_verhulst.json level 20 dB, all-information",True,True
+2.4,0.30,0.30,0.295415,"heinz2001_verhulst.json level 20 dB, rate-place",True,True
+2.4,0.055,0.055,0.0549843,"heinz2001_verhulst.json level 30 dB, all-information",True,True
+2.4,0.074,0.074,0.0737344,"heinz2001_verhulst.json level 30 dB, rate-place",True,True
+2.4,0.048,0.048,0.0475071,"heinz2001_verhulst.json level 40 dB, all-information",True,True
+2.4,0.081,0.081,0.0814672,"heinz2001_verhulst.json level 40 dB, rate-place",True,True
+2.4,0.020,0.020,0.0197006,"heinz2001_verhulst.json level 60 dB, all-information",True,True
+2.4,0.030,0.030,0.0304856,"heinz2001_verhulst.json level 60 dB, rate-place",True,True
+2.4,0.027,0.027,0.0269254,"heinz2001_verhulst.json level 80 dB, all-information",True,True
+2.4,0.067,0.067,0.0670188,"heinz2001_verhulst.json level 80 dB, rate-place",True,True
+Table 2,Zilany rate_and_timing front_az,0.023,0.0232294,stage2_heads.json summary/front_az/rate_and_timing/median,True,True
+Table 2,Zilany rate_and_timing front_az lo,0.020,0.0204758,stage2_heads.json range,True,True
+Table 2,Zilany rate_and_timing front_az hi,0.025,0.025026,stage2_heads.json range,True,True
+Table 2,Zilany timing front_az,0.023,0.0233645,stage2_heads.json summary/front_az/timing/median,True,True
+Table 2,Zilany timing front_az lo,0.021,0.0205601,stage2_heads.json range,True,True
+Table 2,Zilany timing front_az hi,0.025,0.0251664,stage2_heads.json range,True,True
+Table 2,Zilany rate front_az,0.23,0.225397,stage2_heads.json summary/front_az/rate/median,True,True
+Table 2,Zilany rate front_az lo,0.21,0.212105,stage2_heads.json range,True,True
+Table 2,Zilany rate front_az hi,0.24,0.237601,stage2_heads.json range,True,True
+Table 2,Zilany one_ear front_az,0.54,0.539122,stage2_heads.json summary/front_az/one_ear/median,True,True
+Table 2,Zilany one_ear front_az lo,0.42,0.419996,stage2_heads.json range,True,True
+Table 2,Zilany one_ear front_az hi,0.65,0.647784,stage2_heads.json range,True,True
+Table 2,Zilany rate_and_timing front_el,0.12,0.120668,stage2_heads.json summary/front_el/rate_and_timing/median,True,True
+Table 2,Zilany rate_and_timing front_el lo,0.11,0.109766,stage2_heads.json range,True,True
+Table 2,Zilany rate_and_timing front_el hi,0.16,0.156038,stage2_heads.json range,True,True
+Table 2,Zilany timing front_el,0.13,0.127486,stage2_heads.json summary/front_el/timing/median,True,True
+Table 2,Zilany timing front_el lo,0.12,0.115156,stage2_heads.json range,True,True
+Table 2,Zilany timing front_el hi,0.16,0.163077,stage2_heads.json range,True,True
+Table 2,Zilany rate front_el,0.40,0.402777,stage2_heads.json summary/front_el/rate/median,True,True
+Table 2,Zilany rate front_el lo,0.32,0.324265,stage2_heads.json range,True,True
+Table 2,Zilany rate front_el hi,0.54,0.538048,stage2_heads.json range,True,True
+Table 2,Zilany one_ear front_el,0.31,0.307545,stage2_heads.json summary/front_el/one_ear/median,True,True
+Table 2,Zilany one_ear front_el lo,0.27,0.267312,stage2_heads.json range,True,True
+Table 2,Zilany one_ear front_el hi,0.39,0.391723,stage2_heads.json range,True,True
+Table 2,Zilany rate_and_timing side_az,0.15,0.145887,stage2_heads.json summary/side_az/rate_and_timing/median,True,True
+Table 2,Zilany rate_and_timing side_az lo,0.10,0.101687,stage2_heads.json range,True,True
+Table 2,Zilany rate_and_timing side_az hi,0.20,0.196514,stage2_heads.json range,True,True
+Table 2,Zilany timing side_az,0.17,0.166471,stage2_heads.json summary/side_az/timing/median,True,True
+Table 2,Zilany timing side_az lo,0.11,0.111747,stage2_heads.json range,True,True
+Table 2,Zilany timing side_az hi,0.21,0.211746,stage2_heads.json range,True,True
+Table 2,Zilany rate side_az,0.31,0.305649,stage2_heads.json summary/side_az/rate/median,True,True
+Table 2,Zilany rate side_az lo,0.25,0.245359,stage2_heads.json range,True,True
+Table 2,Zilany rate side_az hi,0.53,0.529349,stage2_heads.json range,True,True
+Table 2,Zilany one_ear side_az,0.70,0.696313,stage2_heads.json summary/side_az/one_ear/median,True,True
+Table 2,Zilany one_ear side_az lo,0.36,0.356446,stage2_heads.json range,True,True
+Table 2,Zilany one_ear side_az hi,1.04,1.04145,stage2_heads.json range,True,True
+Table 2,Verhulst rate_and_timing front_az,0.027,0.0271816,stage2_heads_verhulst.json summary/front_az/rate_and_timing/median,True,True
+Table 2,Verhulst rate_and_timing front_az lo,0.024,0.0235737,stage2_heads_verhulst.json range,True,True
+Table 2,Verhulst rate_and_timing front_az hi,0.030,0.0295101,stage2_heads_verhulst.json range,True,True
+Table 2,Verhulst timing front_az,0.027,0.027449,stage2_heads_verhulst.json summary/front_az/timing/median,True,True
+Table 2,Verhulst timing front_az lo,0.024,0.0238225,stage2_heads_verhulst.json range,True,True
+Table 2,Verhulst timing front_az hi,0.030,0.0298699,stage2_heads_verhulst.json range,True,True
+Table 2,Verhulst rate front_az,0.20,0.198624,stage2_heads_verhulst.json summary/front_az/rate/median,True,True
+Table 2,Verhulst rate front_az lo,0.16,0.163531,stage2_heads_verhulst.json range,True,True
+Table 2,Verhulst rate front_az hi,0.22,0.220883,stage2_heads_verhulst.json range,True,True
+Table 2,Verhulst one_ear front_az,0.49,0.488464,stage2_heads_verhulst.json summary/front_az/one_ear/median,True,True
+Table 2,Verhulst one_ear front_az lo,0.40,0.404638,stage2_heads_verhulst.json range,True,True
+Table 2,Verhulst one_ear front_az hi,0.62,0.621823,stage2_heads_verhulst.json range,True,True
+Table 2,Verhulst rate_and_timing front_el,0.12,0.123485,stage2_heads_verhulst.json summary/front_el/rate_and_timing/median,True,True
+Table 2,Verhulst rate_and_timing front_el lo,0.12,0.116399,stage2_heads_verhulst.json range,True,True
+Table 2,Verhulst rate_and_timing front_el hi,0.17,0.168437,stage2_heads_verhulst.json range,True,True
+Table 2,Verhulst timing front_el,0.13,0.133452,stage2_heads_verhulst.json summary/front_el/timing/median,True,True
+Table 2,Verhulst timing front_el lo,0.12,0.122109,stage2_heads_verhulst.json range,True,True
+Table 2,Verhulst timing front_el hi,0.18,0.178323,stage2_heads_verhulst.json range,True,True
+Table 2,Verhulst rate front_el,0.40,0.398612,stage2_heads_verhulst.json summary/front_el/rate/median,True,True
+Table 2,Verhulst rate front_el lo,0.30,0.297003,stage2_heads_verhulst.json range,True,True
+Table 2,Verhulst rate front_el hi,0.52,0.515101,stage2_heads_verhulst.json range,True,True
+Table 2,Verhulst one_ear front_el,0.30,0.302524,stage2_heads_verhulst.json summary/front_el/one_ear/median,True,True
+Table 2,Verhulst one_ear front_el lo,0.25,0.252077,stage2_heads_verhulst.json range,True,True
+Table 2,Verhulst one_ear front_el hi,0.40,0.401166,stage2_heads_verhulst.json range,True,True
+Table 2,Verhulst rate_and_timing side_az,0.11,0.110114,stage2_heads_verhulst.json summary/side_az/rate_and_timing/median,True,True
+Table 2,Verhulst rate_and_timing side_az lo,0.08,0.0841479,stage2_heads_verhulst.json range,True,True
+Table 2,Verhulst rate_and_timing side_az hi,0.19,0.185944,stage2_heads_verhulst.json range,True,True
+Table 2,Verhulst timing side_az,0.13,0.126515,stage2_heads_verhulst.json summary/side_az/timing/median,True,True
+Table 2,Verhulst timing side_az lo,0.10,0.0977297,stage2_heads_verhulst.json range,True,True
+Table 2,Verhulst timing side_az hi,0.20,0.200248,stage2_heads_verhulst.json range,True,True
+Table 2,Verhulst rate side_az,0.23,0.225428,stage2_heads_verhulst.json summary/side_az/rate/median,True,True
+Table 2,Verhulst rate side_az lo,0.16,0.162055,stage2_heads_verhulst.json range,True,True
+Table 2,Verhulst rate side_az hi,0.50,0.501329,stage2_heads_verhulst.json range,True,True
+Table 2,Verhulst one_ear side_az,0.64,0.63867,stage2_heads_verhulst.json summary/side_az/one_ear/median,True,True
+Table 2,Verhulst one_ear side_az lo,0.39,0.39081,stage2_heads_verhulst.json range,True,True
+Table 2,Verhulst one_ear side_az hi,0.89,0.891402,stage2_heads_verhulst.json range,True,True
+Table 2,& 0.00040 (,0.00040,0.00040283,stage2_heads.json summary/front_az/stage1,True,True
+Table 2,& 0.0033 (,0.0033,0.00331404,stage2_heads.json summary/front_el/stage1,True,True
+Table 2,& 0.0053 (,0.0053,0.0053019,stage2_heads.json summary/side_az/stage1,True,True
+Table 2,1.51 (1.32--1.79),1.51,1.51089,stage2_heads.json summary/front_az/stage3,True,True
+Table 2,1.51 (1.32--1.79),1.32,1.31787,range,True,True
+Table 2,1.51 (1.32--1.79),1.79,1.78732,range,True,True
+Table 2,5.0 (3.9--5.6),5.0,5.01198,stage2_heads.json summary/front_el/stage3,True,True
+Table 2,5.0 (3.9--5.6),3.9,3.88686,range,True,True
+Table 2,5.0 (3.9--5.6),5.6,5.58904,range,True,True
+Table 2,4.8 (4.0--13.1),4.8,4.81424,stage2_heads.json summary/side_az/stage3,True,True
+Table 2,4.8 (4.0--13.1),4.0,3.95002,range,True,True
+Table 2,4.8 (4.0--13.1),13.1,13.1349,range,True,True
+Table 2,(0.0020--0.0050),0.0020,0.0019505,stage2_heads.json summary/front_el/stage1 range,True,True
+Table 2,(0.0020--0.0050),0.0050,0.00504763,range,True,True
+Table 2,(0.0027--0.0061),0.0027,0.00265187,stage2_heads.json summary/side_az/stage1 range,True,True
+Table 2,(0.0027--0.0061),0.0061,0.00608738,range,True,True
+Table 2,(0.00037--0.00048),0.00037,0.000372517,stage2_heads.json summary/front_az/stage1 range,True,True
+Table 2,(0.00037--0.00048),0.00048,0.000475495,range,True,True
+3.2,54,54,54.0099,stage2_heads.json summary/front_az/rate_and_timing_over_stage1,True,True
+3.2,52--59,52,52.4136,range,True,True
+3.2,52--59,59,59.2024,range,True,True
+3.2,40,40,40.3178,stage2_heads.json summary/front_el/rate_and_timing_over_stage1,True,True
+3.2,26--56,26,26.3636,range,True,True
+3.2,26--56,56,56.2761,range,True,True
+3.2,31,31,31.2907,stage2_heads.json summary/side_az/rate_and_timing_over_stage1,True,True
+3.2,21--38,21,20.5402,range,True,True
+3.2,21--38,38,38.3454,range,True,True
+3.2,63,63,62.7661,stage2_heads_verhulst.json summary/front_az/rate_and_timing_over_stage1,True,True
+3.2,60--70,60,59.8512,range,True,True
+3.2,60--70,70,70.1927,range,True,True
+3.2,40,40,40.1117,stage2_heads_verhulst.json summary/front_el/rate_and_timing_over_stage1,True,True
+3.2,29--60,29,28.5007,range,True,True
+3.2,29--60,60,59.6768,range,True,True
+3.2,26,26,25.6221,stage2_heads_verhulst.json summary/side_az/rate_and_timing_over_stage1,True,True
+3.2,14--33,14,14.1914,range,True,True
+3.2,14--33,33,32.9063,range,True,True
+"3.2, abstract",$3.4\times10^{-4}$,3.4,3.43132,stage2_heads.json summary/front_az/information_ratio_median,True,True
+"3.2, abstract",$6.2\times10^{-4}$,6.2,6.17872,stage2_heads.json summary/front_el/information_ratio_median,True,True
+"3.2, abstract",$1.0\times10^{-3}$,1.0,1.02134,stage2_heads.json summary/side_az/information_ratio_median,True,True
+4,$2.5\times10^{-4}$,2.5,2.53886,stage2_heads_verhulst.json summary/front_az/information_ratio_median,True,True
+4,$1.5\times10^{-3}$,1.5,1.5256,stage2_heads_verhulst.json summary/side_az/information_ratio_median,True,True
+abstract,about 0.03\%,0.03,0.0343132,stage2_heads.json,True,True
+abstract,0.06\% in elevation,0.06,0.0617872,stage2_heads.json,True,True
+3.2,1\%,1,1.03081,stage2_heads.json summary/front_az/rate_information_share,True,True
+3.2,10\%,10,9.64801,stage2_heads.json summary/front_el/rate_information_share,True,True
+3.2,21\%,21,20.8813,stage2_heads.json summary/side_az/rate_information_share,True,True
+3.2,2\%,2,1.89586,stage2_heads_verhulst.json summary/front_az/rate_information_share,True,True
+3.2,12\%,12,11.5201,stage2_heads_verhulst.json summary/front_el/rate_information_share,True,True
+3.2,23\%,23,22.8844,stage2_heads_verhulst.json summary/side_az/rate_information_share,True,True
+3.2,One ear alone keeps 0.2\%,0.2,0.186297,stage2_heads.json one_ear_information_share,True,True
+"3.2, 4",16\% in elevation,16,16.3645,stage2_heads.json one_ear_information_share,True,True
+3.2,49\%,49,49.2,stage2_heads.json timing_shares_front_az_el/0_1500,True,True
+3.2,73\%,73,73.1,stage2_heads.json timing_shares_front_az_el/0_1500,True,True
+3.2,45\%,45,44.7,stage2_heads.json timing_shares_front_az_el/1500_3000,True,True
+3.2,23\%,23,22.5,stage2_heads.json timing_shares_front_az_el/1500_3000,True,True
+3.2,6\%,6,5.8,stage2_heads.json timing_shares_front_az_el/3000_6001,True,True
+3.2,4\%,4,3.6,stage2_heads.json timing_shares_front_az_el/3000_6001,True,True
+3.2,57\%,57,56.6,stage2_heads_verhulst.json timing_shares_front_az_el/0_1500,True,True
+3.2,74\%,74,73.7,stage2_heads_verhulst.json timing_shares_front_az_el/0_1500,True,True
+"2.4, 3.2",by 10\% in azimuth,10,10,stage2_heads.json checks/samehalf,True,True
+"2.4, 3.2",48\% in elevation,48,47.9,stage2_heads.json checks/samehalf,True,True
+"2.4, 3.2",1--2\%,1,1.1,"stage2_heads.json checks/cov_h1, cov_h2, min",True,True
+"2.4, 3.2",1--2\%,2,1.7,"the same, max",True,True
+"2.4, 3.2",by 10\% in azimuth,10,10.2,stage2_heads_verhulst.json checks/samehalf,True,True
+"2.4, 3.2",38\% in elevation,38,37.7,stage2_heads_verhulst.json checks/samehalf,True,True
+"2.4, 3.2",1--2\%,1,1,"stage2_heads_verhulst.json checks/cov_h1, cov_h2, min",True,True
+"2.4, 3.2",1--2\%,2,1.9,"the same, max",True,True
+"3.2, Table 1, 4",11.4,11.4,11.3858,stage2_heads.json summary/ratio_side_front_stage1,True,True
+"3.2, Table 1, 4",7.9,7.9,7.92014,stage2_heads.json summary/ratio_vert_horiz_stage1,True,True
+"3.2, Table 1, 4",6.4,6.4,6.42471,stage2_heads.json summary/ratio_side_front_rate_and_timing,True,True
+"3.2, Table 1, 4",5.5,5.5,5.49252,stage2_heads.json summary/ratio_vert_horiz_rate_and_timing,True,True
+"3.2, Table 1, 4",1.35,1.35,1.3541,stage2_heads.json summary/ratio_side_front_rate,True,True
+"3.2, Table 1, 4",1.8,1.8,1.81759,stage2_heads.json summary/ratio_vert_horiz_rate,True,True
+"3.2, Table 1, 4",3.3,3.3,3.32478,stage2_heads.json summary/ratio_side_front_stage3,True,True
+"3.2, Table 1, 4",3.1,3.1,3.116,stage2_heads.json summary/ratio_vert_horiz_stage3,True,True
+"3.2, Table 1, 4",4.1,4.1,4.12232,stage2_heads_verhulst.json summary/ratio_side_front_rate_and_timing,True,True
+"3.2, Table 1, 4",4.9,4.9,4.87204,stage2_heads_verhulst.json summary/ratio_vert_horiz_rate_and_timing,True,True
+3.2,1.17,1.17,1.17014,Verhulst median / Zilany median,True,True
+3.2,1.02,1.02,1.02334,Verhulst median / Zilany median,True,True
+3.2,0.75,0.75,0.754793,Verhulst median / Zilany median,True,True
+3.3,65,65,65.4477,stage2_heads.json summary/front_az/stage3_over_rate_and_timing,True,True
+3.3,64--72,64,63.9871,range,True,True
+3.3,64--72,72,71.9329,range,True,True
+3.3,$2.3\times10^{-4}$,2.3,2.33628,information_ratio_median,True,True
+3.3,37,37,36.5068,stage2_heads.json summary/front_el/stage3_over_rate_and_timing,True,True
+3.3,32--48,32,32.0016,range,True,True
+3.3,32--48,48,48.3696,range,True,True
+3.3,$7.6\times10^{-4}$,7.6,7.63899,information_ratio_median,True,True
+3.3,40,40,39.8923,stage2_heads.json summary/side_az/stage3_over_rate_and_timing,True,True
+3.3,31--67,31,30.5242,range,True,True
+3.3,31--67,67,66.8396,range,True,True
+3.3,$7.0\times10^{-4}$,7.0,6.9834,information_ratio_median,True,True
+3.3,1.73,1.73,1.73069,stage3_sh_summary.json all/smon_own/exact/horizontal_az/0,True,True
+3.3,4.2,4.2,4.22706,stage3_sh_summary.json all/smon_own/exact/median_el_front/0,True,True
+3.3,1.53,1.53,1.53133,stage3_sh_summary.json all/smon_own/exact/iqr_front/az,True,True
+3.3,2.01,2.01,2.0059,stage3_sh_summary.json all/smon_own/exact/iqr_front/az,True,True
+3.3,3.2,3.2,3.1998,stage3_sh_summary.json all/smon_own/exact/iqr_front/el,True,True
+3.3,5.2,5.2,5.18251,stage3_sh_summary.json all/smon_own/exact/iqr_front/el,True,True
+3.3,6.3,6.3,6.33538,stage3_sh_summary.json all/smon_own/exact/horizontal_az/90,True,True
+3.3,2.7,2.7,2.67808,stage3_sh_summary.json all/smon_own/exact/front_oblique60,True,True
+3.3,2.9,2.9,2.90858,stage3_sh_summary.json all/smon_own/exact/horizontal_az/60,True,True
+3.3,3.8,3.8,3.7899,stage3_sh_summary.json all/smon_own/exact/median_el_front/-15,True,True
+3.3,9.0,9.0,8.99807,stage3_sh_summary.json all/smon_own/exact/median_el_front/60,True,True
+3.3,1.59,1.59,1.5949,stage3_sh_summary.json all/smon_own/exact/ratios/az45_az0,True,True
+3.3,3.5,3.5,3.48058,stage3_sh_summary.json all/smon_own/exact/ratios/az90_az0,True,True
+3.3,2.4,2.4,2.36881,stage3_sh_summary.json all/smon_own/exact/ratios,True,True
+3.3,1.61,1.61,1.61189,stage3_sh_summary.json all/smon_own/exact/ratios,True,True
+3.3,1.75,1.75,1.74656,stage3_sh_summary.json all/smon_own/delta1/horizontal_az/0,True,True
+3.3,4.4,4.4,4.43141,stage3_sh_summary.json all/smon_own/delta1/median_el_front/0,True,True
+3.3,4.43,4.43,4.43141,stage3_sh_summary.json all/smon_own/delta1/median_el_front/0,True,True
+3.3,4.99,4.99,4.9899,stage3_sh_summary.json all/smon_own/delta1/horizontal_az/90,True,True
+3.3,5.0,5.0,4.9899,stage3_sh_summary.json all/smon_own/delta1/horizontal_az/90,True,True
+3.3,2.6,2.6,2.64111,stage3_sh_summary.json all/smon_own/delta1/front_oblique60,True,True
+3.3,1.55,1.55,1.54984,stage3_sh_summary.json all/smon_own/delta1/iqr_front/az,True,True
+3.3,1.99,1.99,1.99161,stage3_sh_summary.json all/smon_own/delta1/iqr_front/az,True,True
+3.3,3.1,3.1,3.0625,stage3_sh_summary.json all/smon_own/delta1/iqr_front/el,True,True
+3.3,5.2,5.2,5.19243,stage3_sh_summary.json all/smon_own/delta1/iqr_front/el,True,True
+3.3,1.60,1.60,1.60191,stage3_sh_summary.json all/smon_own/delta1/ratios,True,True
+3.3,3.04,3.04,3.04135,stage3_sh_summary.json all/smon_own/delta1/ratios,True,True
+3.3,3.0,3.0,3.04135,stage3_sh_summary.json all/smon_own/delta1/ratios,True,True
+3.3,2.54,2.54,2.53508,stage3_sh_summary.json all/smon_own/delta1/ratios,True,True
+3.3,2.5,2.5,2.53508,stage3_sh_summary.json all/smon_own/delta1/ratios,True,True
+3.3,1.63,1.63,1.63299,stage3_sh_summary.json all/smon_own/delta1/ratios,True,True
+3.3,53,53,52.5689,"stage3_sh_summary.json all/smon_own/delta1/shares 0,0,az ILD",True,True
+3.3,39,39,38.5623,"stage3_sh_summary.json all/smon_own/delta1/shares 0,0,az ITD",True,True
+3.3,7,7,6.8213,"stage3_sh_summary.json all/smon_own/delta1/shares 0,0,az spectral",True,True
+3.3,97,97,96.6351,"stage3_sh_summary.json all/smon_own/delta1/shares 0,0,el spectral",True,True
+3.3,77,77,77.4491,"stage3_sh_summary.json all/smon_own/delta1/shares 90,0,az spectral",True,True
+"3.3, 4",falls to $1.9^\circ$,1.9,1.89488,smon1.25/delta1/median_el_front/0,True,True
+3.3,ratio to 1.2,1.2,1.15243,smon1.25/delta1/ratios,True,True
+4,$1.54^\circ$ with 1.25~dB,1.54,1.54331,smon1.25/delta1/horizontal_az/0,True,True
+2.5,median of 0.99,0.99,0.992078,stage3_sh_summary.json fisher_vs_exact,True,True
+"2.5, 3.3",0.83--1.10,0.83,0.829667,fisher_vs_exact 5th percentile,True,True
+"2.5, 3.3",0.83--1.10,1.10,1.09608,fisher_vs_exact 95th percentile,True,True
+2.5,"($n=19\,584$)",19584,19584,fisher_vs_exact n,True,True
+2.5,in 57 cases,57,57,fisher_vs_exact n_outside,True,True
+2.5,(0.3\%),0.3,0.291054,n_outside / n,True,True
+2.5,Seventeen of,17,17,"fisher_vs_exact outside, heads 243, 247, 261, below 75 deg elevation",True,True
+2.5,at seven directions,7,7,"the same, distinct directions",True,True
+2.5,mostly at $75^\circ$,28,28,outside cases at 75 deg among the other 40 (the paper says mostly),True,True
+3.3,1.007,1.007,1.00688,"stage3_sh, delta 1 / delta 0.5, median",True,True
+3.3,1.15,1.15,1.14847,"the same, 99th percentile",True,True
+3.3,in 24 and 22,24,24,"the same, cases beyond 25%",True,True
+3.3,1.010,1.010,1.01004,"stage3_sh, delta 1 / delta 0.5, median",True,True
+3.3,1.16,1.16,1.16096,"the same, 99th percentile",True,True
+3.3,in 24 and 22,22,22,"the same, cases beyond 25%",True,True
+3.3,median of 1.00,1.00,0.995802,"stage3_sh, Fisher / exact by axis, median",True,True
+3.3,between 0.84 and 1.06,0.84,0.843469,5th percentile,True,True
+3.3,between 0.84 and 1.06,1.06,1.0627,95th percentile,True,True
+3.3,median of 1.00,0.99,0.987064,"stage3_sh, Fisher / exact by axis, median",True,True
+3.3,between 0.80 and 1.12,0.80,0.797738,5th percentile,True,True
+3.3,between 0.80 and 1.12,1.12,1.11586,95th percentile,True,True
+3.3,(median per-head ratio 1.09),1.09,1.08787,"stage3_sh, exact / Fisher at 90 deg",True,True
+4,from $1.19^\circ$ to $5.69^\circ$,1.19,1.18872,"stage3_sh, Fisher azimuth threshold in front over heads",True,True
+4,from $1.19^\circ$ to $5.69^\circ$,5.69,5.69198,"the same, max",True,True
+4,$4.08^\circ$ exact,4.08,4.07903,"the same, exact, max",True,True
+"2.5, 2.7",median 2.62~dB,2.62,2.61953,listener_fits.csv sigma_spectral,True,True
+2.5,(range 1.34 to 5.14~dB),1.34,1.33671,listener_fits.csv sigma_spectral min,True,True
+2.5,(range 1.34 to 5.14~dB),5.14,5.1423,listener_fits.csv sigma_spectral max,True,True
+2.7,52.1$^\circ$,52.1,52.051,listener_fits.csv sigma_prior,True,True
+"2.7, 3.5",12.2,12.2,12.1642,listener_fits.csv sigma_motor,True,True
+2.7,(up to $33^\circ$),33,33.3564,listener_fits.csv sigma_motor max,True,True
+Fig. 6,=1.92$~dB,1.92,1.9249,observer/P0001.npz params,True,True
+"3.4, Table 4",0.84,0.84,0.836207,listener thresholds in plots/fig_stages.py,True,True
+"3.4, Table 4",1.38,1.38,1.37931,listener thresholds in plots/fig_stages.py,True,True
+"3.4, Table 4",1.95,1.95,1.94553,listener thresholds in plots/fig_stages.py,True,True
+"3.4, Table 4",3.15,3.15,3.14655,listener thresholds in plots/fig_stages.py,True,True
+"3.4, Table 4",5.6,5.6,5.60345,listener thresholds in plots/fig_stages.py,True,True
+"3.4, Table 4",9.3,9.3,9.33852,listener thresholds in plots/fig_stages.py,True,True
+"3.4, Table 4",2.3,2.3,2.32661,listener thresholds in plots/fig_stages.py,True,True
+"3.4, Table 4",4.4,4.4,4.36252,(stage 3 Fisher median / listener)^2,True,True
+"3.4, Table 4",1.6,1.6,1.6034,(stage 3 Fisher median / listener)^2,True,True
+"3.4, Table 4",0.81,0.81,0.805918,(stage 3 Fisher median / listener)^2,True,True
+"3.4, Table 4",2.0,2.0,1.98342,(stage 3 Fisher median / listener)^2,True,True
+"3.4, Table 4",0.63,0.63,0.625422,(stage 3 Fisher median / listener)^2,True,True
+"3.4, Table 4",0.29,0.29,0.285514,(stage 3 Fisher median / listener)^2,True,True
+"3.4, Table 4",7.7,7.7,7.71701,1e4 (stage 2 median / listener)^2,True,True
+"3.4, Table 4",2.8,2.8,2.8363,1e4 (stage 2 median / listener)^2,True,True
+"3.4, Table 4",1.4,1.4,1.42562,1e4 (stage 2 median / listener)^2,True,True
+"3.4, Table 4",15,15,14.7066,1e4 (stage 2 median / listener)^2,True,True
+"3.4, Table 4",4.6,4.6,4.63738,1e4 (stage 2 median / listener)^2,True,True
+"3.4, Table 4",2.4,2.4,2.44048,1e4 (stage 2 median / listener)^2,True,True
+3.4,$9.7\times10^{-4}$,9.7,9.67201,median of the two elevation efficiencies,True,True
+3.4,factor of about 4,4,3.96316,largest / smallest median efficiency,True,True
+3.4,(a factor of five),5,5.4131,"azimuth efficiencies, largest / smallest",True,True
+3.4,2\% lower in azimuth,2,1.8081,"exact / Fisher, squared",True,True
+3.4,9\% lower in elevation,9,9.01014,"exact / Fisher, squared",True,True
+3.4,0.46 at the side,0.46,0.460245,(exact / listener)^2 at 90 deg,True,True
+3.5,(medians 1.08 and 1.05,1.08,1.08461,"hcr/ against observer/, median HCR / CRB short axis",True,True
+3.5,(medians 1.08 and 1.05,1.05,1.05065,"the same, long axis",True,True
+3.5,up to 7 times larger,7,6.92172,"the same, short axis, max",True,True
+3.5,(up to 11.5 times,11.5,11.5488,"response variance / J_obs^-1, max over directions",True,True
+3.5,6 to 11 times at,6,6.21652,"the same, within 15 deg of the interaural axis, -20 deg",True,True
+3.5,6 to 11 times at,11,10.8644,"the same, max",True,True
+3.5,1.6 to 2.4 times,1.6,1.57388,"HCR / CRB there, min",True,True
+3.5,1.6 to 2.4 times,2.4,2.42232,"HCR / CRB there, max",True,True

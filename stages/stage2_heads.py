@@ -1,10 +1,11 @@
 """The auditory-nerve stage (six heads, front and 90 deg azimuth) against stages 1 and 3 of the same heads:
 thresholds of each code, per-head ratios across stages (medians and ranges), timing shares by spike-train frequency,
 one ear, and the estimation checks.
-Usage: python -m stages.stage2_heads
-Output: results/stage2_heads.json
+Usage: python -m stages.stage2_heads [source, default stage2_sh/spectra_nder40]
+Output: results/stage2_heads.json (results/stage2_heads_verhulst.json for stage2_sh/verhulst_nder40)
 """
 import json
+import sys
 
 import numpy as np
 from scipy import io
@@ -14,8 +15,7 @@ from stages.nerve import U, rate_code, schur, threshold
 from stages.stage2_filters import HEADS
 from stages.stage2_summary import REGIONS
 
-SRC = paths.results("stage2_sh", "spectra_nder40")
-OUT = paths.results("stage2_heads.json")
+OUTPUTS = {"stage2_sh/spectra_nder40": "stage2_heads.json", "stage2_sh/verhulst_nder40": "stage2_heads_verhulst.json"}
 DIRS = {"front": (1, 0.0), "side": (7, 90.0)}
 
 
@@ -23,7 +23,8 @@ def th(J, ax):
     return float(threshold(J, U[ax]))
 
 
-def main():
+def main(source):
+    src, out_file = paths.results(source), paths.results(OUTPUTS[source])
     d = matrices.load()
     heads = [int(h) for h in d["heads"]]
     rows = []
@@ -32,7 +33,7 @@ def main():
     for sid in HEADS:
         hi = heads.index(sid)
         for name, (k, a) in DIRS.items():
-            z = io.loadmat(SRC / f"{sid:04d}_{k:02d}.mat")
+            z = io.loadmat(src / f"{sid:04d}_{k:02d}.mat")
             assert abs(float(z["az"].squeeze()) - a) < 1e-6 and abs(float(z["el"].squeeze())) < 1e-6
             Jr, Js = rate_code(z, "both"), z["Jx_both_all"].sum(0)
             codes = {"rate_and_timing": schur(Jr + Js), "timing": schur(Js), "rate": schur(Jr),
@@ -74,10 +75,10 @@ def main():
         out["summary"][f"ratio_vert_horiz_{stage}"] = float(np.median([fe[h][stage] / fz[h][stage] for h in HEADS]))
     out["timing_shares_front_az_el"] = {k: np.round(np.median(v, 0), 3).tolist() for k, v in shares.items()}
     out["checks_front_az_el"] = {k: np.round(np.median(v, 0), 3).tolist() for k, v in checks.items()}
-    OUT.write_text(json.dumps(out, indent=1))
+    out_file.write_text(json.dumps(out, indent=1))
     print(json.dumps(out["summary"], indent=1)[:4000])
     print(out["timing_shares_front_az_el"], out["checks_front_az_el"])
 
 
 if __name__ == "__main__":
-    main()
+    main(sys.argv[1] if len(sys.argv) > 1 else "stage2_sh/spectra_nder40")

@@ -1,7 +1,7 @@
 """Definitions shared by the auditory-nerve stage: stimulus, directions, fibres, and the rate-code estimator.
 
 The token is Gaussian noise, 300 ms, 100 Hz - 16 kHz, 10-ms raised-cosine ramps, 60 dB SPL in the free field, with
-10 ms of silence before and 40 ms after; tokens are generated in matlab/stage2_part.m from these parameters. Each
+10 ms of silence before and 40 ms after; tokens are generated in matlab/stage2_direction.m from these parameters. Each
 ear signal is the token filtered by the DTF (common transfer function removed), so the level at the ear is the
 free-field level times the DTF.
 """
