@@ -1,5 +1,5 @@
-"""Ring-holdout complex DTF error per 1-ERB band: SH-fitted residual phase against the minimum phase of the fitted
-magnitude. Sets the frequency above which the field uses minimum phase.
+"""Ring-holdout complex DTF error per 1-ERB band, with the residual phase from the SH fit and with the minimum phase of
+the fitted magnitude.
 Usage: python -m checks.phase_crossover
 """
 import json
