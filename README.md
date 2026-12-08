@@ -103,7 +103,8 @@ python -m stages.stage2_heads         # comparison with stages 1 and 3 of the sa
 ```
 
 `matlab/stage2_run.m` runs the same jobs in MATLAB with a parallel pool. `matlab/check_heinz2001.m` is the check of the
-nerve model against Heinz et al. (2001).
+nerve model against Heinz et al. (2001) (`check_heinz2001('', 'results/heinz2001_zilany.mat')`, the AMT and then
+`matlab/` on the path).
 
 The same stage with the periphery model of Verhulst et al. (2018) in place of the Zilany model: the same ear filters,
 tokens, channels, window and estimator, tokens run in parallel. The model is not distributed here; `VERHULST_DIR` is its
@@ -186,6 +187,7 @@ python -m observer.pointing_targets
 | `stage2_sh/spectra_nder40/<sid>_<k>.mat` | Stage-2 timing information per band, spike counts for the rate code, and estimation checks; six heads, front (k = 1) and 90 deg azimuth (k = 7) |
 | `stage2_sh/spectra_nder120/` | The same with 120 derivative tokens, two heads, front |
 | `stage2_sh/verhulst_nder40/` | Stage 2 with the Verhulst et al. (2018) model, same fields |
+| `heinz2001_zilany.mat` | Tone frequency and level JNDs of the Zilany et al. (2014) model |
 | `heinz2001_verhulst.json` | Tone frequency and level JNDs of the Verhulst et al. (2018) model |
 | `stage3_sh/<sid>.npz` | Stage-3 Gram matrices per cue family (noise applied afterwards) and squared cue distances along rays, 34 heads, 192 directions |
 | `listener_fits.csv` | Fitted parameters of the 34 listeners |
