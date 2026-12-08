@@ -470,8 +470,8 @@ Table 5,noise 0.03 | el,1.00,1,"printed/observer.noise_scale, observer_noise0.03
 Table 5,noise 0.03 | A_el,0.99,0.99,"printed/observer.noise_scale, observer_noise0.03, ML",True,True
 2.7,1.23 against 1.19,1.23,1.23,"printed/observer.noise_scale, global only, MAP",True,True
 2.7,1.23 against 1.19,1.19,1.19,"printed/observer.noise_scale, observer, MAP",True,True
-3.5,of 0.25 times,0.25,nan,"printed/observer.core_covariance, front, longer axis",True,False
-3.5,(median 0.41 over all directions),0.41,nan,"printed/observer.core_covariance, all, longer axis",True,False
+3.5,of 0.25 times,0.25,0.25,"printed/observer.core_covariance, front, longer axis",True,True
+3.5,(median 0.41 over all directions),0.41,0.41,"printed/observer.core_covariance, all, longer axis",True,True
 3.6,5742,5742,5742,"printed/observer.pointing_summary, responses",True,True
 3.6,4345,4345,4345,"printed/observer.pointing_summary, local",True,True
 3.6,3124,3124,3124,"printed/observer.pointing_summary, contrasts",True,True
@@ -530,10 +530,14 @@ targets",10,10,the same,True,True
 3.3,10 to 16\% for listeners,16,15.5,"listeners there, max",True,True
 3.3,(41\%,41,41.4,listeners at 60 deg,True,True
 3.3,19\%),19,18.7,observer at 60 deg,True,True
-2.2,11\%,11,nan,"printed/checks.phasor_cancellation, 5000- 8000 Hz",True,False
-2.2,24\%,24,nan,"printed/checks.phasor_cancellation, 8000-12000 Hz",True,False
-2.2,34\%,34,nan,"printed/checks.phasor_cancellation, 12000-16000 Hz",True,False
-2.2,0.3\%,0.3,nan,"printed/checks.phasor_cancellation, 1500- 3000 Hz",True,False
-2.2,0.47 to 1.45,0.47,nan,"printed/checks.excess_phase, medians over heads, min",True,False
-2.2,0.47 to 1.45,1.45,nan,"the same, max",True,False
-2.4,to within 3\%,3,nan,level_step_zilany.json (matlab/check_level_step.m),True,False
+2.2,11\%,11,11.17,"printed/checks.phasor_cancellation, 5000- 8000 Hz",True,True
+2.2,24\%,24,23.95,"printed/checks.phasor_cancellation, 8000-12000 Hz",True,True
+2.2,34\%,34,33.98,"printed/checks.phasor_cancellation, 12000-16000 Hz",True,True
+2.2,0.3\%,0.3,0.27,"printed/checks.phasor_cancellation, 1500- 3000 Hz",True,True
+2.2,0.47 to 1.45,0.47,0.465,"printed/checks.excess_phase, medians over heads, min",True,True
+2.2,0.47 to 1.45,1.45,1.449,"the same, max",True,True
+2.4,differ by 9\%,9,9.06151,level_step_zilany.json step_01_1 spectra rel,True,True
+2.4,those of the counts by 0.5\%,0.5,0.468061,level_step_zilany.json step_01_1 counts rel,True,True
+2.4,a median of 0.2\%,0.2,0.163782,"spectra_nder40, threshold with level removed / with level known",True,True
+2.4,at most 2.4\%,2.4,2.44419,"the same, max",True,True
+2.4,by at most 0.4\%,0.4,0.436012,2 x shape difference x largest rise,True,True

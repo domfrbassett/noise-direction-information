@@ -566,7 +566,20 @@ def more(add):
     add("2.2", "0.47 to 1.45", "1.45", max(vals) if vals else np.nan, "the same, max")
     ls = R / "level_step_zilany.json"
     lv = json.loads(ls.read_text()) if ls.exists() else {}
-    add("2.4", "to within 3\\%", "3", 100 * lv.get("spectra_rel_all", np.nan), "level_step_zilany.json (matlab/check_level_step.m)")
+    st = lv.get("step_01_1", {})
+    add("2.4", "differ by 9\\%", "9", 100 * st.get("spectra", {}).get("rel", np.nan), "level_step_zilany.json step_01_1 spectra rel")
+    add("2.4", "those of the counts by 0.5\\%", "0.5", 100 * st.get("counts", {}).get("rel", np.nan), "level_step_zilany.json step_01_1 counts rel")
+    from stages.nerve import U as UN, rate_code, schur, threshold
+    from stages.stage2_filters import HEADS
+    rise = []
+    for sid in HEADS:
+        for k, axes in ((1, ("az", "el")), (7, ("az",))):
+            z = io.loadmat(R / "stage2_sh" / "spectra_nder40" / f"{sid:04d}_{k:02d}.mat")
+            J = rate_code(z, "both") + z["Jx_both_all"].sum(0)
+            rise += [100 * (threshold(schur(J), UN[a]) / threshold(J[:2, :2], UN[a]) - 1) for a in axes]
+    add("2.4", "a median of 0.2\\%", "0.2", np.median(rise), "spectra_nder40, threshold with level removed / with level known")
+    add("2.4", "at most 2.4\\%", "2.4", max(rise), "the same, max")
+    add("2.4", "by at most 0.4\\%", "0.4", 2 * st.get("spectra", {}).get("shape", np.nan) * max(rise), "2 x shape difference x largest rise")
 
 
 def table_rows(tex):
