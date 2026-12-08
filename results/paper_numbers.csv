@@ -341,3 +341,199 @@ Fig. 6,=1.92$~dB,1.92,1.9249,observer/P0001.npz params,True,True
 3.5,6 to 11 times at,11,10.8644,"the same, max",True,True
 3.5,1.6 to 2.4 times,1.6,1.57388,"HCR / CRB there, min",True,True
 3.5,1.6 to 2.4 times,2.4,2.42232,"HCR / CRB there, max",True,True
+3.3,140~$d'$,140,140.119,"embedding_cues.npz J, horizontal plane",True,True
+3.3,39~$d'$,39,39.2762,"embedding_cues.npz J, front and rear meridians",True,True
+3.3,33~$d'$,33,33.3572,"embedding_cues.npz J, meridian through 90 deg",True,True
+3.3,2776~$d'^2$,2776,2775.91,"embedding_cues.npz J, area (Simpson in elevation)",True,True
+3.3,about 880,880,880,"area / pi, to two significant figures",True,True
+3.3,radius $3.3^\circ$,3.3,3.3004,solid angle per disc,True,True
+Fig. 7,lie 0.93 to 1.05,0.93,0.930693,"embedding_cues_fine.npz, drawn geodesic circles, min distance",True,True
+Fig. 7,lie 0.93 to 1.05,1.05,1.04959,"the same, max",True,True
+3.3,(178~$d'$),178,178.23,"embedding_cues125.npz J, horizontal plane",True,True
+3.3,77~$d'$,77,76.8132,"embedding_cues125.npz J, front and rear meridians",True,True
+3.3,47~$d'$,47,47.26,"embedding_cues125.npz J, meridian through 90 deg",True,True
+3.3,6289~$d'^2$,6289,6288.74,"embedding_cues125.npz J, area (Simpson in elevation)",True,True
+3.3,about 2000,2000,2000,"area / pi, to two significant figures",True,True
+Fig. 7,lie 0.93 to 1.05,0.93,0.929631,"embedding_cues125_fine.npz, drawn geodesic circles, min distance",True,True
+Fig. 7,lie 0.93 to 1.05,1.05,1.05117,"the same, max",True,True
+2.2,near degree 15,15,14.8634,"resolution of the fit, degree where the gain is 0.5",True,True
+2.2,near degree 12),12,11.8227,degree where the power gain is 0.5,True,True
+2.5,median of 0.09~JND,0.09,0.0879337,itd_interpolation.json,True,True
+2.5,(20.8~\textmu s),20.8,20.8333,"itd_interpolation.json, one sample",True,True
+3.6,(axis ratio 1.2 to 1.4),1.2,1.17306,"pointing.npy, pooled observer prediction, axis ratio at targets beyond 45 deg",True,True
+3.6,(axis ratio 1.2 to 1.4),1.4,1.38931,"the same, max",True,True
+Table 4,all directions | az,1.93,1.93,"printed/observer.observer_table (MAP) and observer.motor_scatter, az",True,True
+Table 4,all directions | el,1.69,1.69,"printed/observer.observer_table (MAP) and observer.motor_scatter, el",True,True
+Table 4,all directions | min,1.12,1.12,"printed/observer.observer_table (MAP) and observer.motor_scatter, min",True,True
+Table 4,all directions | max,3.01,3.01,"printed/observer.observer_table (MAP) and observer.motor_scatter, max",True,True
+Table 4,all directions | below,41,41,"printed/observer.observer_table (MAP) and observer.motor_scatter, below",True,True
+Table 4,all directions | AJA,1.58,1.58,"printed/observer.observer_table (MAP) and observer.motor_scatter, AJA",True,True
+Table 4,all directions | AJA below,7,7,"printed/observer.observer_table (MAP) and observer.motor_scatter, AJA below",True,True
+Table 4,all directions | A_el,0.65,0.65,"printed/observer.observer_table (MAP) and observer.motor_scatter, A_el",True,True
+Table 4,all directions | motor min,0.98,0.98,"printed/observer.observer_table (MAP) and observer.motor_scatter, motor min",True,True
+Table 4,all directions | motor max,1.17,1.17,"printed/observer.observer_table (MAP) and observer.motor_scatter, motor max",True,True
+Table 4,all directions | local,0.84,0.84,"printed/observer.observer_table (MAP) and observer.motor_scatter, local",True,True
+Table 4,"front, $|\phi|\le30^\circ$, $\vartheta=0$ | az",1.22,1.22,"printed/observer.observer_table (MAP) and observer.motor_scatter, az",True,True
+Table 4,"front, $|\phi|\le30^\circ$, $\vartheta=0$ | el",2.05,2.05,"printed/observer.observer_table (MAP) and observer.motor_scatter, el",True,True
+Table 4,"front, $|\phi|\le30^\circ$, $\vartheta=0$ | min",1.12,1.12,"printed/observer.observer_table (MAP) and observer.motor_scatter, min",True,True
+Table 4,"front, $|\phi|\le30^\circ$, $\vartheta=0$ | max",2.30,2.3,"printed/observer.observer_table (MAP) and observer.motor_scatter, max",True,True
+Table 4,"front, $|\phi|\le30^\circ$, $\vartheta=0$ | below",33,33,"printed/observer.observer_table (MAP) and observer.motor_scatter, below",True,True
+Table 4,"front, $|\phi|\le30^\circ$, $\vartheta=0$ | AJA",1.24,1.24,"printed/observer.observer_table (MAP) and observer.motor_scatter, AJA",True,True
+Table 4,"front, $|\phi|\le30^\circ$, $\vartheta=0$ | AJA below",1,1,"printed/observer.observer_table (MAP) and observer.motor_scatter, AJA below",True,True
+Table 4,"front, $|\phi|\le30^\circ$, $\vartheta=0$ | A_el",0.64,0.64,"printed/observer.observer_table (MAP) and observer.motor_scatter, A_el",True,True
+Table 4,"front, $|\phi|\le30^\circ$, $\vartheta=0$ | motor min",0.99,0.99,"printed/observer.observer_table (MAP) and observer.motor_scatter, motor min",True,True
+Table 4,"front, $|\phi|\le30^\circ$, $\vartheta=0$ | motor max",1.13,1.13,"printed/observer.observer_table (MAP) and observer.motor_scatter, motor max",True,True
+Table 4,"front, $|\phi|\le30^\circ$, $\vartheta=0$ | local",0.89,0.89,"printed/observer.observer_table (MAP) and observer.motor_scatter, local",True,True
+Table 4,"side, $60^\circ$--$120^\circ$, $\vartheta=0$ | az",2.77,2.77,"printed/observer.observer_table (MAP) and observer.motor_scatter, az",True,True
+Table 4,"side, $60^\circ$--$120^\circ$, $\vartheta=0$ | el",1.18,1.18,"printed/observer.observer_table (MAP) and observer.motor_scatter, el",True,True
+Table 4,"side, $60^\circ$--$120^\circ$, $\vartheta=0$ | min",1.03,1.03,"printed/observer.observer_table (MAP) and observer.motor_scatter, min",True,True
+Table 4,"side, $60^\circ$--$120^\circ$, $\vartheta=0$ | max",3.55,3.55,"printed/observer.observer_table (MAP) and observer.motor_scatter, max",True,True
+Table 4,"side, $60^\circ$--$120^\circ$, $\vartheta=0$ | below",48,48,"printed/observer.observer_table (MAP) and observer.motor_scatter, below",True,True
+Table 4,"side, $60^\circ$--$120^\circ$, $\vartheta=0$ | AJA",2.19,2.19,"printed/observer.observer_table (MAP) and observer.motor_scatter, AJA",True,True
+Table 4,"side, $60^\circ$--$120^\circ$, $\vartheta=0$ | AJA below",2,2,"printed/observer.observer_table (MAP) and observer.motor_scatter, AJA below",True,True
+Table 4,"side, $60^\circ$--$120^\circ$, $\vartheta=0$ | A_el",0.62,0.62,"printed/observer.observer_table (MAP) and observer.motor_scatter, A_el",True,True
+Table 4,"side, $60^\circ$--$120^\circ$, $\vartheta=0$ | motor min",0.98,0.98,"printed/observer.observer_table (MAP) and observer.motor_scatter, motor min",True,True
+Table 4,"side, $60^\circ$--$120^\circ$, $\vartheta=0$ | motor max",1.12,1.12,"printed/observer.observer_table (MAP) and observer.motor_scatter, motor max",True,True
+Table 4,"side, $60^\circ$--$120^\circ$, $\vartheta=0$ | local",0.84,0.84,"printed/observer.observer_table (MAP) and observer.motor_scatter, local",True,True
+Table 4,"rear, $|\phi|\ge150^\circ$, $\vartheta=0$ | az",1.13,1.13,"printed/observer.observer_table (MAP) and observer.motor_scatter, az",True,True
+Table 4,"rear, $|\phi|\ge150^\circ$, $\vartheta=0$ | el",1.46,1.46,"printed/observer.observer_table (MAP) and observer.motor_scatter, el",True,True
+Table 4,"rear, $|\phi|\ge150^\circ$, $\vartheta=0$ | min",0.94,0.94,"printed/observer.observer_table (MAP) and observer.motor_scatter, min",True,True
+Table 4,"rear, $|\phi|\ge150^\circ$, $\vartheta=0$ | max",1.93,1.93,"printed/observer.observer_table (MAP) and observer.motor_scatter, max",True,True
+Table 4,"rear, $|\phi|\ge150^\circ$, $\vartheta=0$ | below",57,57,"printed/observer.observer_table (MAP) and observer.motor_scatter, below",True,True
+Table 4,"rear, $|\phi|\ge150^\circ$, $\vartheta=0$ | AJA",1.21,1.21,"printed/observer.observer_table (MAP) and observer.motor_scatter, AJA",True,True
+Table 4,"rear, $|\phi|\ge150^\circ$, $\vartheta=0$ | AJA below",8,8,"printed/observer.observer_table (MAP) and observer.motor_scatter, AJA below",True,True
+Table 4,"rear, $|\phi|\ge150^\circ$, $\vartheta=0$ | A_el",0.71,0.71,"printed/observer.observer_table (MAP) and observer.motor_scatter, A_el",True,True
+Table 4,"rear, $|\phi|\ge150^\circ$, $\vartheta=0$ | motor min",0.96,0.96,"printed/observer.observer_table (MAP) and observer.motor_scatter, motor min",True,True
+Table 4,"rear, $|\phi|\ge150^\circ$, $\vartheta=0$ | motor max",1.08,1.08,"printed/observer.observer_table (MAP) and observer.motor_scatter, motor max",True,True
+Table 4,"rear, $|\phi|\ge150^\circ$, $\vartheta=0$ | local",0.91,0.91,"printed/observer.observer_table (MAP) and observer.motor_scatter, local",True,True
+Table 4,$\vartheta=-20^\circ$ | az,2.20,2.2,"printed/observer.observer_table (MAP) and observer.motor_scatter, az",True,True
+Table 4,$\vartheta=-20^\circ$ | el,1.85,1.85,"printed/observer.observer_table (MAP) and observer.motor_scatter, el",True,True
+Table 4,$\vartheta=-20^\circ$ | min,1.18,1.18,"printed/observer.observer_table (MAP) and observer.motor_scatter, min",True,True
+Table 4,$\vartheta=-20^\circ$ | max,3.47,3.47,"printed/observer.observer_table (MAP) and observer.motor_scatter, max",True,True
+Table 4,$\vartheta=-20^\circ$ | below,35,35,"printed/observer.observer_table (MAP) and observer.motor_scatter, below",True,True
+Table 4,$\vartheta=-20^\circ$ | AJA,1.73,1.73,"printed/observer.observer_table (MAP) and observer.motor_scatter, AJA",True,True
+Table 4,$\vartheta=-20^\circ$ | AJA below,1,1,"printed/observer.observer_table (MAP) and observer.motor_scatter, AJA below",True,True
+Table 4,$\vartheta=-20^\circ$ | A_el,0.63,0.63,"printed/observer.observer_table (MAP) and observer.motor_scatter, A_el",True,True
+Table 4,$\vartheta=-20^\circ$ | motor min,0.98,0.98,"printed/observer.observer_table (MAP) and observer.motor_scatter, motor min",True,True
+Table 4,$\vartheta=-20^\circ$ | motor max,1.19,1.19,"printed/observer.observer_table (MAP) and observer.motor_scatter, motor max",True,True
+Table 4,$\vartheta=-20^\circ$ | local,0.87,0.87,"printed/observer.observer_table (MAP) and observer.motor_scatter, local",True,True
+Table 4,$\vartheta=20^\circ$ | az,2.02,2.02,"printed/observer.observer_table (MAP) and observer.motor_scatter, az",True,True
+Table 4,$\vartheta=20^\circ$ | el,1.73,1.73,"printed/observer.observer_table (MAP) and observer.motor_scatter, el",True,True
+Table 4,$\vartheta=20^\circ$ | min,1.14,1.14,"printed/observer.observer_table (MAP) and observer.motor_scatter, min",True,True
+Table 4,$\vartheta=20^\circ$ | max,3.14,3.14,"printed/observer.observer_table (MAP) and observer.motor_scatter, max",True,True
+Table 4,$\vartheta=20^\circ$ | below,40,40,"printed/observer.observer_table (MAP) and observer.motor_scatter, below",True,True
+Table 4,$\vartheta=20^\circ$ | AJA,1.77,1.77,"printed/observer.observer_table (MAP) and observer.motor_scatter, AJA",True,True
+Table 4,$\vartheta=20^\circ$ | AJA below,1,1,"printed/observer.observer_table (MAP) and observer.motor_scatter, AJA below",True,True
+Table 4,$\vartheta=20^\circ$ | A_el,0.57,0.57,"printed/observer.observer_table (MAP) and observer.motor_scatter, A_el",True,True
+Table 4,$\vartheta=20^\circ$ | motor min,0.98,0.98,"printed/observer.observer_table (MAP) and observer.motor_scatter, motor min",True,True
+Table 4,$\vartheta=20^\circ$ | motor max,1.18,1.18,"printed/observer.observer_table (MAP) and observer.motor_scatter, motor max",True,True
+Table 4,$\vartheta=20^\circ$ | local,0.88,0.88,"printed/observer.observer_table (MAP) and observer.motor_scatter, local",True,True
+Table 4,$\vartheta=45^\circ$ | az,1.84,1.84,"printed/observer.observer_table (MAP) and observer.motor_scatter, az",True,True
+Table 4,$\vartheta=45^\circ$ | el,1.73,1.73,"printed/observer.observer_table (MAP) and observer.motor_scatter, el",True,True
+Table 4,$\vartheta=45^\circ$ | min,1.11,1.11,"printed/observer.observer_table (MAP) and observer.motor_scatter, min",True,True
+Table 4,$\vartheta=45^\circ$ | max,3.12,3.12,"printed/observer.observer_table (MAP) and observer.motor_scatter, max",True,True
+Table 4,$\vartheta=45^\circ$ | below,45,45,"printed/observer.observer_table (MAP) and observer.motor_scatter, below",True,True
+Table 4,$\vartheta=45^\circ$ | AJA,1.38,1.38,"printed/observer.observer_table (MAP) and observer.motor_scatter, AJA",True,True
+Table 4,$\vartheta=45^\circ$ | AJA below,21,21,"printed/observer.observer_table (MAP) and observer.motor_scatter, AJA below",True,True
+Table 4,$\vartheta=45^\circ$ | A_el,0.80,0.8,"printed/observer.observer_table (MAP) and observer.motor_scatter, A_el",True,True
+Table 4,$\vartheta=45^\circ$ | motor min,0.98,0.98,"printed/observer.observer_table (MAP) and observer.motor_scatter, motor min",True,True
+Table 4,$\vartheta=45^\circ$ | motor max,1.18,1.18,"printed/observer.observer_table (MAP) and observer.motor_scatter, motor max",True,True
+Table 4,$\vartheta=45^\circ$ | local,0.67,0.67,"printed/observer.observer_table (MAP) and observer.motor_scatter, local",True,True
+3.5,At 34\% of directions,34,34,printed/observer.bootstrap,True,True
+3.5,(48\%,48,48,"printed/observer.bootstrap, rear",True,True
+3.5,(41\%,41,41,"printed/observer.bootstrap, side",True,True
+3.5,(39\%,39,39,"printed/observer.bootstrap, el 45",True,True
+3.5,without the prior 32\%,32,32,"printed/observer.observer_table, ML, all",True,True
+3.5,by 0.74 in elevation,0.74,0.74,"printed/observer.observer_table, ML, all, A el",True,True
+3.5,(median 3.0 and 3.1),3.0,3,"printed/observer.observer_table, MAP, axis ratio C",True,True
+3.5,(median 3.0 and 3.1),3.1,3.1,"the same, J^-1",True,True
+3.5,7^\circ$,7,7,"printed/observer.observer_table, MAP, angle, all",True,True
+3.5,3^\circ$,3,3,"printed/observer.observer_table, MAP, angle, front",True,True
+3.5,15^\circ$,15,15,"printed/observer.observer_table, MAP, angle, side",True,True
+3.5,"fewer than half are local, 51\% do",51,51,"printed/observer.observer_table, local bins",True,True
+3.5,1 to 3\% of directions,1,1,"printed/observer.observer_table, local bins at least 0.70",True,True
+3.5,1 to 3\% of directions,3,3,"the same, max",True,True
+Table 5,noise 1 | az,2.35,2.35,"printed/observer.noise_scale, observer patch, ML",True,True
+Table 5,noise 1 | el,2.03,2.03,"printed/observer.noise_scale, observer patch, ML",True,True
+Table 5,noise 1 | A_el,0.65,0.65,"printed/observer.noise_scale, observer patch, ML",True,True
+Table 5,noise 0.5 | az,1.25,1.25,"printed/observer.noise_scale, observer_noise0.5, ML",True,True
+Table 5,noise 0.5 | el,0.82,0.82,"printed/observer.noise_scale, observer_noise0.5, ML",True,True
+Table 5,noise 0.5 | A_el,0.57,0.57,"printed/observer.noise_scale, observer_noise0.5, ML",True,True
+Table 5,noise 0.25 | az,1.01,1.01,"printed/observer.noise_scale, observer_noise0.25, ML",True,True
+Table 5,noise 0.25 | el,0.68,0.68,"printed/observer.noise_scale, observer_noise0.25, ML",True,True
+Table 5,noise 0.25 | A_el,0.72,0.72,"printed/observer.noise_scale, observer_noise0.25, ML",True,True
+Table 5,noise 0.1 | az,1.01,1.01,"printed/observer.noise_scale, observer_noise0.1, ML",True,True
+Table 5,noise 0.1 | el,0.94,0.94,"printed/observer.noise_scale, observer_noise0.1, ML",True,True
+Table 5,noise 0.1 | A_el,0.90,0.9,"printed/observer.noise_scale, observer_noise0.1, ML",True,True
+Table 5,noise 0.03 | az,1.00,1,"printed/observer.noise_scale, observer_noise0.03, ML",True,True
+Table 5,noise 0.03 | el,1.00,1,"printed/observer.noise_scale, observer_noise0.03, ML",True,True
+Table 5,noise 0.03 | A_el,0.99,0.99,"printed/observer.noise_scale, observer_noise0.03, ML",True,True
+2.7,1.23 against 1.19,1.23,1.23,"printed/observer.noise_scale, global only, MAP",True,True
+2.7,1.23 against 1.19,1.19,1.19,"printed/observer.noise_scale, observer, MAP",True,True
+3.5,of 0.25 times,0.25,nan,"printed/observer.core_covariance, front, longer axis",True,False
+3.5,(median 0.41 over all directions),0.41,nan,"printed/observer.core_covariance, all, longer axis",True,False
+3.6,5742,5742,5742,"printed/observer.pointing_summary, responses",True,True
+3.6,4345,4345,4345,"printed/observer.pointing_summary, local",True,True
+3.6,3124,3124,3124,"printed/observer.pointing_summary, contrasts",True,True
+3.6,-0.01,-0.01,-0.0147095,"printed/observer.pointing_summary, observer",True,True
+3.6,-0.04,-0.04,-0.04497,"printed/observer.pointing_summary, observer",True,True
+3.6,0.01,0.01,0.0135833,"printed/observer.pointing_summary, observer",True,True
+3.6,0.83,0.83,0.828631,"printed/observer.pointing_summary, observer",True,True
+3.6,0.70,0.70,0.700408,"printed/observer.pointing_summary, observer",True,True
+3.6,0.97,0.97,0.974584,"printed/observer.pointing_summary, observer",True,True
+3.6,-0.04,-0.04,-0.044834,"printed/observer.pointing_summary, bound",True,True
+3.6,-0.09,-0.09,-0.0929543,"printed/observer.pointing_summary, bound",True,True
+3.6,0.00,0.00,0.00108014,"printed/observer.pointing_summary, bound",True,True
+3.6,1.05,1.05,1.05194,"printed/observer.pointing_summary, bound",True,True
+3.6,0.91,0.91,0.911307,"printed/observer.pointing_summary, bound",True,True
+3.6,1.20,1.20,1.205,"printed/observer.pointing_summary, bound",True,True
+3.6,by 326,326,326.087,"printed/observer.pointing_summary, dloglik_observer_vs_isotropic",True,True
+3.6,26,26,26,listeners better,True,True
+3.6,and 158,158,157.683,"printed/observer.pointing_summary, dloglik_bound_vs_isotropic",True,True
+3.6,23,23,23,listeners better,True,True
+3.6,by 168,168,168.404,"printed/observer.pointing_summary, dloglik_observer_vs_bound",True,True
+3.6,23,23,23,listeners better,True,True
+2.7,At 6 targets,6,6,"printed/observer.pointing_summary, removed targets",True,True
+3.6,(2311 contrasts,2311,2311,printed/observer.pointing_summary_local30,True,True
+3.6,after 3 at targets,3,3,"the same, removed contrasts",True,True
+3.6,0.01,0.01,0.0144464,printed/observer.pointing_summary_local30,True,True
+3.6,-0.01,-0.01,-0.0101509,printed/observer.pointing_summary_local30,True,True
+3.6,0.85,0.85,0.846627,printed/observer.pointing_summary_local30,True,True
+3.6,0.72,0.72,0.719022,printed/observer.pointing_summary_local30,True,True
+3.6,1.00,1.00,1.00036,printed/observer.pointing_summary_local30,True,True
+3.6,0.87,0.87,0.872005,printed/observer.pointing_summary_local30,True,True
+3.6,0.71,0.71,0.705258,printed/observer.pointing_summary_local30,True,True
+3.6,1.09,1.09,1.0877,printed/observer.pointing_summary_local30,True,True
+3.6,5,5,4.72934,printed/observer.pointing_summary_local30,True,True
+3.6,(51 to 136,51,51,printed/observer.pointing_targets,True,True
+3.6,(51 to 136,136,136,the same,True,True
+3.6,median $28^\circ$,28,28.1,"printed/observer.pointing_targets, observer",True,True
+3.6,within $8^\circ$,8,7.5,"the same, median plane max",True,True
+3.6,"more than $45^\circ$ from it at
+8 targets",8,8,"the same, beyond 45 deg",True,True
+3.6,below 1 at 20 of the 32 targets,20,20,the same,True,True
+3.6,(median 0.85),0.85,0.85,the same,True,True
+3.6,median angle is $24^\circ$,24,24,"printed/observer.pointing_targets, bound",True,True
+3.6,"with 10
+targets",10,10,the same,True,True
+3.3,15.6,15.6,15.6,printed/observer.quadrant_errors,True,True
+3.3,15.3,15.3,15.3,printed/observer.quadrant_errors,True,True
+3.3,13.9,13.9,13.9,printed/observer.quadrant_errors,True,True
+3.3,14.1,14.1,14.1,printed/observer.quadrant_errors,True,True
+3.3,0.52,0.52,0.52,printed/observer.quadrant_errors,True,True
+3.3,0.13,0.13,0.126,printed/observer.quadrant_errors,True,True
+3.3,0.57,0.57,0.57,printed/observer.quadrant_errors,True,True
+3.3,"(21\%, against",21,20.8,"printed/observer.quadrant_errors, observer at 120 deg",True,True
+3.3,"(21\%, against",21,20.5,"printed/observer.quadrant_errors, observer at 180 deg",True,True
+3.3,"(21\%, against",21,21.3,"printed/observer.quadrant_errors, observer at 240 deg",True,True
+3.3,10 to 16\% for listeners,10,9.8,"listeners there, min",True,True
+3.3,10 to 16\% for listeners,16,15.5,"listeners there, max",True,True
+3.3,(41\%,41,41.4,listeners at 60 deg,True,True
+3.3,19\%),19,18.7,observer at 60 deg,True,True
+2.2,11\%,11,nan,"printed/checks.phasor_cancellation, 5000- 8000 Hz",True,False
+2.2,24\%,24,nan,"printed/checks.phasor_cancellation, 8000-12000 Hz",True,False
+2.2,34\%,34,nan,"printed/checks.phasor_cancellation, 12000-16000 Hz",True,False
+2.2,0.3\%,0.3,nan,"printed/checks.phasor_cancellation, 1500- 3000 Hz",True,False
+2.2,0.47 to 1.45,0.47,nan,"printed/checks.excess_phase, medians over heads, min",True,False
+2.2,0.47 to 1.45,1.45,nan,"the same, max",True,False
+2.4,to within 3\%,3,nan,level_step_zilany.json (matlab/check_level_step.m),True,False

@@ -126,7 +126,7 @@ def head(sid):
 
 
 def main(workers, heads):
-    subjects = {"12": hrtf.HEADS_12, "34": hrtf.LISTENERS_34}.get(heads, hrtf.SUBJECTS)
+    subjects = {"12": hrtf.HEADS_12, "34": hrtf.LISTENERS_34}.get(heads) or hrtf.subjects()
     todo = [s for s in subjects if not (OUT / f"{s:04d}.npz").exists()]
     for sid in parallel.imap(head, todo, workers, ordered=False):
         print(sid, flush=True)

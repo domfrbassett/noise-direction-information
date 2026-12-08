@@ -1,0 +1,7 @@
+all     n 3264  with motor min/max 0.98 / 1.17
+front   n  170  with motor min/max 0.99 / 1.13
+side    n  340  with motor min/max 0.98 / 1.12
+rear    n  170  with motor min/max 0.96 / 1.08
+el -20  n  816  with motor min/max 0.98 / 1.19
+el 20   n  816  with motor min/max 0.98 / 1.18
+el 45   n  816  with motor min/max 0.98 / 1.18

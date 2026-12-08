@@ -1,0 +1,59 @@
+{
+ "removed_targets": 6,
+ "removed_contrasts": 1,
+ "listeners": 34,
+ "contrasts": 3124,
+ "responses": 5742,
+ "local": 4345,
+ "observer": {
+  "loglik": -23024.62137994892,
+  "major_over_minor": 0.8286305111507568,
+  "corr": -0.014709451190807401,
+  "major_over_minor_ci": [
+   0.7004076639810222,
+   0.9745837566780297
+  ],
+  "corr_ci": [
+   -0.04496998670293229,
+   0.013583321558513259
+  ]
+ },
+ "bound": {
+  "loglik": -23193.025052986086,
+  "major_over_minor": 1.051936438316841,
+  "corr": -0.0448340452954674,
+  "major_over_minor_ci": [
+   0.9113070688573564,
+   1.2049959064054607
+  ],
+  "corr_ci": [
+   -0.09295431080848657,
+   0.001080140256994726
+  ]
+ },
+ "isotropic": {
+  "loglik": -23350.708049951234,
+  "major_over_minor": 1.1144312901348892,
+  "corr": 0.0422376680425042,
+  "major_over_minor_ci": [
+   0.9378385564169671,
+   1.2990582237339223
+  ],
+  "corr_ci": [
+   0.006878111048337398,
+   0.07719843908445675
+  ]
+ },
+ "dloglik_observer_vs_isotropic": {
+  "total": 326.08667000230855,
+  "listeners_better": 26
+ },
+ "dloglik_bound_vs_isotropic": {
+  "total": 157.68299696514586,
+  "listeners_better": 23
+ },
+ "dloglik_observer_vs_bound": {
+  "total": 168.4036730371627,
+  "listeners_better": 23
+ }
+}

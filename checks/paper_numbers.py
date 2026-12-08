@@ -373,7 +373,200 @@ def entries():
     add("3.5", "6 to 11 times at", "11", resp[m, 0].max(), "the same, max")
     add("3.5", "1.6 to 2.4 times", "1.6", hcr[m, 0].min(), "HCR / CRB there, min")
     add("3.5", "1.6 to 2.4 times", "2.4", hcr[m, 0].max(), "HCR / CRB there, max")
+    more(add)
     return E
+
+
+def printed(name):
+    """Stored printed output of a script (results/printed/<name>.txt), or None."""
+    f = R / "printed" / f"{name}.txt"
+    if not f.exists():
+        return None
+    raw = f.read_bytes()
+    return raw.decode("utf-16") if raw[:2] in (b"\xff\xfe", b"\xfe\xff") else raw.decode("utf-8-sig")
+
+
+def grab(text, pattern, group=1):
+    m = re.search(pattern, text, re.S) if text is not None else None
+    return float(m.group(group)) if m else float("nan")
+
+
+def more(add):
+    """Numbers from the metric, the field damping, the ITD check and the stored printed outputs."""
+    # metric of the cue stage (results/embedding_*.npz, *_fine.npz)
+    from plots.fig_metric import CENTRES, load
+    from plots.geodesic_circles import Metric
+    from scipy.integrate import simpson
+    from scipy.interpolate import RegularGridInterpolator
+    band = None
+    for kind, (h, fr, m90, area, discs) in (("cues", ("140", "39", "33", "2776", "880")),
+                                            ("cues125", ("178", "77", "47", "6289", "2000"))):
+        z = np.load(R / f"embedding_{kind}.npz")
+        a, e, J = np.radians(z["az"]), np.radians(z["el"]), z["J"]
+        i0 = int(np.argmin(np.abs(z["el"])))
+        mer = lambda az0: np.trapezoid(np.sqrt(J[int(np.argmin(np.abs(((z["az"] - az0 + 180) % 360) - 180))), :, 1, 1]), e)
+        A = simpson(np.sqrt(np.linalg.det(J)).sum(0) * np.cos(e) * np.diff(a).mean(), x=e)
+        band = 2 * np.pi * (np.sin(e[-1]) - np.sin(e[0]))
+        src = f"embedding_{kind}.npz J"
+        add("3.3", f"{h}~$d'$" if kind == "cues" else f"({h}~$d'$)", h, np.sqrt(J[:, i0, 0, 0]).sum() * np.diff(a).mean(), src + ", horizontal plane")
+        add("3.3", f"{fr}~$d'$", fr, mer(0) + mer(180), src + ", front and rear meridians")
+        add("3.3", f"{m90}~$d'$", m90, mer(90), src + ", meridian through 90 deg")
+        add("3.3", f"{area}~$d'^2$", area, A, src + ", area (Simpson in elevation)")
+        add("3.3", f"about {discs}", discs, round(A / np.pi, -1 if kind == "cues" else -2), "area / pi, to two significant figures")
+        if kind == "cues":
+            add("3.3", "radius $3.3^\\circ$", "3.3", np.degrees(np.sqrt(band / (A / np.pi) / np.pi)), "solid angle per disc")
+        az, el, X, Jf = load(kind)
+        f = RegularGridInterpolator((np.r_[az, az[0] + 360], el), np.concatenate([X, X[:1]], 0))
+        met, r = Metric(az, el, Jf), []
+        for a0, e0 in CENTRES:
+            p, _ = met.circle(a0, e0)
+            q = np.c_[(p[:, 0] + 180) % 360 - 180, p[:, 1]]
+            q[:, 0] = np.where(q[:, 0] < az[0], q[:, 0] + 360, q[:, 0])
+            c = np.array([[a0 if a0 >= az[0] else a0 + 360, e0]], float)
+            dd = np.linalg.norm(f(q) - f(c)[0], axis=1)
+            r += [dd.min(), dd.max()]
+        add("Fig. 7", "lie 0.93 to 1.05", "0.93", min(r), f"embedding_{kind}_fine.npz, drawn geodesic circles, min distance")
+        add("Fig. 7", "lie 0.93 to 1.05", "1.05", max(r), "the same, max")
+
+    # resolution of the damped field fit (measured directions and cap points of dirinfo.shfield)
+    from dirinfo.shfield import degrees_of, fibonacci, sh_real
+    rm = np.load(R / "field_cv_ring.npz")["r"]
+    cap = fibonacci(3000)
+    cap = cap[cap[:, 2] < rm[:, 2].min() - np.sin(np.radians(2.5))]
+    Y = sh_real(35, np.vstack([rm, cap]))
+    deg = degrees_of(35)
+    G = Y.T @ Y
+    dg = np.diag(np.linalg.solve(G + 1e-3 * np.diag((1 + deg * (deg + 1.0)) ** 2), G))
+    g = np.array([dg[deg == n].mean() for n in range(36)])
+    add("2.2", "near degree 15", "15", np.interp(-0.5, -g, np.arange(36)), "resolution of the fit, degree where the gain is 0.5")
+    add("2.2", "near degree 12)", "12", np.interp(-np.sqrt(0.5), -g, np.arange(36)), "degree where the power gain is 0.5")
+
+    itd = json.loads((R / "itd_interpolation.json").read_text())
+    add("2.5", "median of 0.09~JND", "0.09", itd["median_jnd"], "itd_interpolation.json")
+    add("2.5", "(20.8~\\textmu s)", "20.8", itd["sample_us"], "itd_interpolation.json, one sample")
+
+    # pooled predictions at lateral targets (results/pointing.npy)
+    from observer.pointing_summary import load as pload, pooled
+    ratios = []
+    for p in pooled(pload(R / "pointing.npy")[0]).values():
+        M, Pp = p["cc"] / p["n"], p["observer"] / p["n"]
+        w, V = np.linalg.eigh(Pp)
+        _, Vm = np.linalg.eigh(M)
+        if np.degrees(np.arccos(min(1.0, abs(V[:, 1] @ Vm[:, 1])))) > 45:
+            ratios.append(np.sqrt(w[1] / w[0]))
+    add("3.6", "(axis ratio 1.2 to 1.4)", "1.2", min(ratios), "pointing.npy, pooled observer prediction, axis ratio at targets beyond 45 deg")
+    add("3.6", "(axis ratio 1.2 to 1.4)", "1.4", max(ratios), "the same, max")
+
+    # observer table: MAP block of observer.observer_table, motor columns of observer.motor_scatter
+    t, ms = printed("observer.observer_table"), printed("observer.motor_scatter")
+    rows = (("all directions", "all ", "all"), (r"front, $|\phi|\le30^\circ$, $\vartheta=0$", "front ", "front"),
+            (r"side, $60^\circ$--$120^\circ$, $\vartheta=0$", "side ", "side"),
+            (r"rear, $|\phi|\ge150^\circ$, $\vartheta=0$", "rear ", "rear"),
+            (r"$\vartheta=-20^\circ$", "el -20 ", "el -20"), (r"$\vartheta=20^\circ$", "el 20 ", "el 20"),
+            (r"$\vartheta=45^\circ$", "el 45 ", "el 45"))
+    tex_rows = {}
+    for label, key, mkey in rows:
+        line = re.search(r"\n" + re.escape(key) + r"[^\n]*", t.split("\nML")[0]).group(0) if t else ""
+        v = [float(x) for x in re.findall(r"-?\d+\.\d+", line)]
+        mm = re.search(r"\n" + re.escape(mkey) + r"\s+n\s+\d+\s+with motor min/max ([\d.]+) / ([\d.]+)", "\n" + (ms or ""))
+        motor = (float(mm.group(1)), float(mm.group(2))) if mm else (np.nan, np.nan)
+        tex_rows[label] = (v, motor)
+    for label, (v, motor) in tex_rows.items():
+        if len(v) < 14:
+            v = [np.nan] * 14
+        cells = (("az", v[0]), ("el", v[1]), ("min", v[2]), ("max", v[3]), ("below", 100 * v[4]), ("AJA", v[5]),
+                 ("AJA below", 100 * v[6]), ("A_el", v[8]), ("motor min", motor[0]), ("motor max", motor[1]),
+                 ("local", v[-1]))
+        E_row = label
+        for name, val in cells:
+            add("Table 4", f"{E_row} | {name}", None, val, f"printed/observer.observer_table (MAP) and observer.motor_scatter, {name}")
+
+    b = printed("observer.bootstrap")
+    add("3.5", "At 34\\% of directions", "34", 100 * grab(b, r"entirely below 1: ([\d.]+)"), "printed/observer.bootstrap")
+    for reg, p in (("rear", "48"), ("side", "41"), ("el 45", "39")):
+        add("3.5", f"({p}\\%", p, 100 * grab(b, re.escape(reg) + r"\s+interval below 1: ([\d.]+)"), f"printed/observer.bootstrap, {reg}")
+    add("3.5", "without the prior 32\\%", "32", 100 * grab(t, r"\nML.*?\nall\s+\d+ \|[^|]*\|\s+[\d.]+ /\s+[\d.]+\s+([\d.]+)"), "printed/observer.observer_table, ML, all")
+    add("3.5", "by 0.74 in elevation", "0.74", grab(t, r"\nML.*?\nall\s+\d+ \|[^|]*\|[^|]*\|[^|]*\|\s+[\d.]+\s+([\d.]+)"), "printed/observer.observer_table, ML, all, A el")
+    add("3.5", "(median 3.0 and 3.1)", "3.0", grab(t, r"\nall\s+\d+ \|(?:[^|]*\|){5}\s+([\d.]+) /"), "printed/observer.observer_table, MAP, axis ratio C")
+    add("3.5", "(median 3.0 and 3.1)", "3.1", grab(t, r"\nall\s+\d+ \|(?:[^|]*\|){5}\s+[\d.]+ /\s+([\d.]+)"), "the same, J^-1")
+    for key, p in (("all ", "7"), ("front ", "3"), ("side ", "15")):
+        add("3.5", f"{p}^\\circ$", p, grab(t, r"\n" + re.escape(key) + r"[^\n]*?/\s+[\d.]+\s+(\d+) \|\s+[\d.]+\n"), f"printed/observer.observer_table, MAP, angle, {key.strip()}")
+    for lo, p in (("0.00", "51"),):
+        add("3.5", "fewer than half are local, 51\\% do", p, 100 * grab(t, r"local " + lo + r"-0.50:.*?below 1 ([\d.]+)"), "printed/observer.observer_table, local bins")
+    lb = [grab(t, r"local " + lo + r".*?below 1 ([\d.]+)") for lo in ("0.70", "0.85", "0.95")]
+    add("3.5", "1 to 3\\% of directions", "1", 100 * min(lb), "printed/observer.observer_table, local bins at least 0.70")
+    add("3.5", "1 to 3\\% of directions", "3", 100 * max(lb), "the same, max")
+    ns = printed("observer.noise_scale")
+    for k, col in (("observer patch", "1"), ("observer_noise0.5", "0.5"), ("observer_noise0.25", "0.25"),
+                   ("observer_noise0.1", "0.1"), ("observer_noise0.03", "0.03")):
+        blk = re.search(re.escape(k) + r"[^\n]*templates[^\n]*\n\s+ml:([^\n]*)", ns or "")
+        line = blk.group(1) if blk else ""
+        for name, pat in (("az", r"var ratio az ([\d.]+)"), ("el", r"var ratio az [\d.]+ el ([\d.]+)"), ("A_el", r"A az [\d.]+ el ([\d.]+)")):
+            add("Table 5", f"noise {col} | {name}", None, grab(line, pat), f"printed/observer.noise_scale, {k}, ML")
+    add("2.7", "1.23 against 1.19", "1.23", grab(ns, r"observer_global_only[^\n]*\n[^\n]*\n\s+map: C/J\^-1 min eig median ([\d.]+)"), "printed/observer.noise_scale, global only, MAP")
+    add("2.7", "1.23 against 1.19", "1.19", grab(ns, r"observer patch[^\n]*\n[^\n]*\n\s+map: C/J\^-1 min eig median ([\d.]+)"), "printed/observer.noise_scale, observer, MAP")
+    cc = printed("observer.core_covariance")
+    add("3.5", "of 0.25 times", "0.25", grab(cc, r"front[^\n]*?core[^\n]*?long ([\d.]+)"), "printed/observer.core_covariance, front, longer axis")
+    add("3.5", "(median 0.41 over all directions)", "0.41", grab(cc, r"all[^\n]*?core[^\n]*?long ([\d.]+)"), "printed/observer.core_covariance, all, longer axis")
+
+    ps, pl, pt = printed("observer.pointing_summary"), printed("observer.pointing_summary_local30"), printed("observer.pointing_targets")
+    J_ = lambda s: json.loads(s[s.index("{"):s.rindex("}") + 1]) if s else {}
+    s45, s30 = J_(ps), J_(pl)
+    if s45:
+        for k, p in (("responses", "5742"), ("local", "4345"), ("contrasts", "3124")):
+            add("3.6", p, p, s45[k], f"printed/observer.pointing_summary, {k}")
+        for m_, (c, lo, hi, r, rlo, rhi) in (("observer", ("-0.01", "-0.04", "0.01", "0.83", "0.70", "0.97")),
+                                              ("bound", ("-0.04", "-0.09", "0.00", "1.05", "0.91", "1.20"))):
+            for p, v in ((c, s45[m_]["corr"]), (lo, s45[m_]["corr_ci"][0]), (hi, s45[m_]["corr_ci"][1]), (r, s45[m_]["major_over_minor"]),
+                         (rlo, s45[m_]["major_over_minor_ci"][0]), (rhi, s45[m_]["major_over_minor_ci"][1])):
+                add("3.6", p, p, v, f"printed/observer.pointing_summary, {m_}")
+        for k, p, n in (("dloglik_observer_vs_isotropic", "326", "26"), ("dloglik_bound_vs_isotropic", "158", "23"), ("dloglik_observer_vs_bound", "168", "23")):
+            add("3.6", f"by {p}" if k != "dloglik_bound_vs_isotropic" else f"and {p}", p, s45[k]["total"], f"printed/observer.pointing_summary, {k}")
+            add("3.6", f"{n}", n, s45[k]["listeners_better"], "listeners better")
+        add("2.7", "At 6 targets", "6", s45["removed_targets"], "printed/observer.pointing_summary, removed targets")
+    if s30:
+        add("3.6", "(2311 contrasts", "2311", s30["contrasts"], "printed/observer.pointing_summary_local30")
+        add("3.6", "after 3 at targets", "3", s30["removed_contrasts"], "the same, removed contrasts")
+        for p, v in (("0.01", s30["observer"]["corr"]), ("-0.01", s30["bound"]["corr"]), ("0.85", s30["observer"]["major_over_minor"]),
+                     ("0.72", s30["observer"]["major_over_minor_ci"][0]), ("1.00", s30["observer"]["major_over_minor_ci"][1]),
+                     ("0.87", s30["bound"]["major_over_minor"]), ("0.71", s30["bound"]["major_over_minor_ci"][0]),
+                     ("1.09", s30["bound"]["major_over_minor_ci"][1]), ("5", -s30["dloglik_observer_vs_bound"]["total"])):
+            add("3.6", p, p, v, "printed/observer.pointing_summary_local30")
+    add("3.6", "(51 to 136", "51", grab(pt, r"contrasts per target (\d+)-"), "printed/observer.pointing_targets")
+    add("3.6", "(51 to 136", "136", grab(pt, r"contrasts per target \d+-(\d+)"), "the same")
+    add("3.6", "median $28^\\circ$", "28", grab(pt, r"observer: median angle ([\d.]+)"), "printed/observer.pointing_targets, observer")
+    add("3.6", "within $8^\\circ$", "8", grab(pt, r"observer: [^\n]*?median plane max ([\d.]+)"), "the same, median plane max")
+    add("3.6", "more than $45^\\circ$ from it at\n8 targets", "8", grab(pt, r"observer: [^\n]*?>45 at (\d+)"), "the same, beyond 45 deg")
+    add("3.6", "below 1 at 20 of the 32 targets", "20", grab(pt, r"observer: [^\n]*?ratio < 1 at (\d+)"), "the same")
+    add("3.6", "(median 0.85)", "0.85", grab(pt, r"observer: [^\n]*?median ([\d.]+)\n"), "the same")
+    add("3.6", "median angle is $24^\\circ$", "24", grab(pt, r"bound: median angle ([\d.]+)"), "printed/observer.pointing_targets, bound")
+    add("3.6", "with 10\ntargets", "10", grab(pt, r"bound: [^\n]*?>45 at (\d+)"), "the same")
+    q = printed("observer.quadrant_errors")
+    for p, pat in (("15.6", r"observer off-plane ([\d.]+)%"), ("15.3", r"listeners ([\d.]+)%"), ("13.9", r"observer ([\d.]+)%, listeners"),
+                   ("14.1", r"ten horizontal: observer [\d.]+%, listeners ([\d.]+)%"), ("0.52", r"directions ([\d.]+) \("), ("0.13", r"directions [\d.]+ \(p ([\d.]+)\)"),
+                   ("0.57", r"listeners ([\d.]+) \(p")):
+        add("3.3", p, p, grab(q, pat), "printed/observer.quadrant_errors")
+    od = {int(k): float(v) for k, v in re.findall(r"(\d+): np.float64\(([\d.]+)\)", (q or "").split("per direction listeners")[0])}
+    ld = {int(k): float(v) for k, v in re.findall(r"(\d+): np.float64\(([\d.]+)\)", (q or "").split("per direction listeners")[-1])} if q else {}
+    if od and ld:
+        for a in (120, 180, 240):
+            add("3.3", "(21\\%, against", "21", od[a], f"printed/observer.quadrant_errors, observer at {a} deg")
+        add("3.3", "10 to 16\\% for listeners", "10", min(ld[a] for a in (120, 180, 240)), "listeners there, min")
+        add("3.3", "10 to 16\\% for listeners", "16", max(ld[a] for a in (120, 180, 240)), "listeners there, max")
+        add("3.3", "(41\\%", "41", ld[60], "listeners at 60 deg")
+        add("3.3", "19\\%)", "19", od[60], "observer at 60 deg")
+
+    # checks of the field (need the SONICOM HRTFs) and of the nerve stage (needs the AMT)
+    pc = printed("checks.phasor_cancellation")
+    for rng, p in (("5000- 8000", "11"), ("8000-12000", "24"), ("12000-16000", "34"), ("1500- 3000", "0.3")):
+        add("2.2", f"{p}\\%", p, 100 * grab(pc, re.escape(rng) + r" Hz\s+fraction \|u\| < 0.5: ([\d.]+)"), f"printed/checks.phasor_cancellation, {rng} Hz")
+    ex = printed("checks.excess_phase")
+    vals = [float(x) for x in re.findall(r"(?:azimuth|elevation) (?:median )?([\d.]+) \[", ex or "")]
+    add("2.2", "0.47 to 1.45", "0.47", min(vals) if vals else np.nan, "printed/checks.excess_phase, medians over heads, min")
+    add("2.2", "0.47 to 1.45", "1.45", max(vals) if vals else np.nan, "the same, max")
+    ls = R / "level_step_zilany.json"
+    lv = json.loads(ls.read_text()) if ls.exists() else {}
+    add("2.4", "to within 3\\%", "3", 100 * lv.get("spectra_rel_all", np.nan), "level_step_zilany.json (matlab/check_level_step.m)")
 
 
 def table_rows(tex):
@@ -394,10 +587,30 @@ def table_rows(tex):
                 v = re.match(r"([\d.]+) \(([\d.]+)--([\d.]+)\)", cell)
                 code = names[mm.group(1)]
                 out[f"{model} {code} {key}"], out[f"{model} {code} {key} lo"], out[f"{model} {code} {key} hi"] = v.groups()
+    block = tex[tex.index(r"\label{tab:observer}"):tex.index(r"\end{tabular}", tex.index(r"\label{tab:observer}"))]
+    for line in block.splitlines():
+        c = [x.strip() for x in line.strip().rstrip("\\").split("&")]
+        if len(c) == 9 and re.match(r"[\d.]+$", c[1]):
+            mn, mx = c[3].split("/")
+            aja = re.match(r"([\d.]+) \(([\d.]+)\\%\)", c[5]).groups()
+            mo = c[7].split("/")
+            for name, v in (("az", c[1]), ("el", c[2]), ("min", mn), ("max", mx), ("below", c[4].replace("\\%", "")),
+                            ("AJA", aja[0]), ("AJA below", aja[1]), ("A_el", c[6]), ("motor min", mo[0]),
+                            ("motor max", mo[1]), ("local", c[8])):
+                out[f"{c[0]} | {name}"] = v.strip()
+    block = tex[tex.index(r"\label{tab:noise}"):tex.index(r"\end{tabular}", tex.index(r"\label{tab:noise}"))]
+    for line in block.splitlines():
+        c = [x.strip() for x in line.strip().rstrip("\\").split("&")]
+        name = "az" if "azimuth" in c[0] else "el" if "elevation" in c[0] else "A_el" if "A_{" in c[0] else None
+        if name and len(c) == 6:
+            for col, v in zip(("1", "0.5", "0.25", "0.1", "0.03"), c[1:]):
+                out[f"noise {col} | {name}"] = v
     return out
 
 
 def rounds_to(value, printed):
+    if not np.isfinite(value):
+        return False
     q = Decimal(printed)
     return Decimal(repr(value)).quantize(q, rounding=ROUND_HALF_UP) == q
 

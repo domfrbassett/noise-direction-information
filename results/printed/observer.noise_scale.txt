@@ -1,0 +1,18 @@
+observer patch templates median 12620 max 14688
+  ml: C/J^-1 min eig median 1.21 below 1 0.23 | var ratio az 2.35 el 2.03 | A az 0.99 el 0.65 | C/AJA min eig 1.74 below 1 0.03 | local 0.91
+  map: C/J^-1 min eig median 1.19 below 1 0.31 | var ratio az 1.87 el 1.81 | A az 1.00 el 0.60 | C/AJA min eig 1.68 below 1 0.03 | local 0.93
+observer_noise0.5 patch templates median 15450 max 19780
+  ml: C/J^-1 min eig median 0.77 below 1 0.83 | var ratio az 1.25 el 0.82 | A az 0.99 el 0.57 | C/AJA min eig 1.22 below 1 0.07 | local 1.00
+  map: C/J^-1 min eig median 0.76 below 1 0.80 | var ratio az 1.21 el 0.82 | A az 0.99 el 0.56 | C/AJA min eig 1.18 below 1 0.07 | local 1.00
+observer_noise0.25 patch templates median 21687 max 31347
+  ml: C/J^-1 min eig median 0.67 below 1 0.94 | var ratio az 1.01 el 0.68 | A az 1.00 el 0.72 | C/AJA min eig 1.05 below 1 0.21 | local 1.00
+  map: C/J^-1 min eig median 0.67 below 1 0.93 | var ratio az 1.01 el 0.67 | A az 1.00 el 0.72 | C/AJA min eig 1.05 below 1 0.20 | local 1.00
+observer_noise0.1 patch templates median 16938 max 22491
+  ml: C/J^-1 min eig median 0.93 below 1 0.90 | var ratio az 1.01 el 0.94 | A az 1.00 el 0.90 | C/AJA min eig 0.99 below 1 0.56 | local 1.00
+  map: C/J^-1 min eig median 0.93 below 1 0.91 | var ratio az 1.01 el 0.94 | A az 1.00 el 0.90 | C/AJA min eig 0.99 below 1 0.55 | local 1.00
+observer_noise0.03 patch templates median 16938 max 22491
+  ml: C/J^-1 min eig median 0.97 below 1 0.83 | var ratio az 1.00 el 1.00 | A az 1.00 el 0.99 | C/AJA min eig 0.95 below 1 0.83 | local 1.00
+  map: C/J^-1 min eig median 0.97 below 1 0.83 | var ratio az 1.00 el 1.00 | A az 1.00 el 0.99 | C/AJA min eig 0.95 below 1 0.83 | local 1.00
+observer_global_only patch templates median 0 max 0
+  ml: C/J^-1 min eig median 1.24 below 1 0.22 | var ratio az 2.38 el 2.04 | A az 1.00 el 0.65 | C/AJA min eig 1.75 below 1 0.01 | local 0.90
+  map: C/J^-1 min eig median 1.23 below 1 0.28 | var ratio az 1.88 el 1.84 | A az 1.00 el 0.58 | C/AJA min eig 1.71 below 1 0.01 | local 0.93

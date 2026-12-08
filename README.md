@@ -74,9 +74,9 @@ rerun on its own. Approximate times per head on one core: stage 1, 2 min; stage 
 python -m stages.field_cv --folds ring --orders 10 15 20 25 35 --lams 1e-4 1e-3 1e-2
 python -m stages.field_cv --folds random --out field_cv_random.npz
 python -m stages.field_cv --folds random --orders 30 35 44 --lams 1e-4 3e-4 1e-3 3e-3 --out field_cv_random_high.npz
-python -m checks.phase_crossover
-python -m checks.phasor_cancellation
-python -m checks.excess_phase
+python -m checks.phase_crossover > results/printed/checks.phase_crossover.txt
+python -m checks.phasor_cancellation > results/printed/checks.phasor_cancellation.txt
+python -m checks.excess_phase > results/printed/checks.excess_phase.txt
 ```
 
 The chosen field parameters are in `dirinfo/shfield_params.json`.
@@ -104,7 +104,9 @@ python -m stages.stage2_heads         # comparison with stages 1 and 3 of the sa
 
 `matlab/stage2_run.m` runs the same jobs in MATLAB with a parallel pool. `matlab/check_heinz2001.m` is the check of the
 nerve model against Heinz et al. (2001) (`check_heinz2001('', 'results/heinz2001_zilany.mat')`, the AMT and then
-`matlab/` on the path).
+`matlab/` on the path). `matlab/check_level_step.m` compares the derivative of the nerve response with respect to
+source level at steps of 0.1 and 1 dB (`check_level_step(AMT_DIR, 'results/stage2_sh/filters/0001.mat',
+'results/stage2_sh/tokens.mat', 'results/level_step_zilany.json')`, after `stage2_tokens` below).
 
 The same stage with the periphery model of Verhulst et al. (2018) in place of the Zilany model: the same ear filters,
 tokens, channels, window and estimator, tokens run in parallel. The model is not distributed here; `VERHULST_DIR` is its
@@ -124,6 +126,7 @@ python -m stages.stage2_heads stage2_sh/verhulst_nder40
 ```
 python -m stages.stage3 8 34
 python -m stages.stage3_summary
+python -m checks.itd_interpolation
 ```
 
 **Listener fits.** Two-stage maximum-likelihood fit of each listener's spectral noise, prior width and motor scatter
@@ -149,7 +152,9 @@ python -m observer.pointing --jobs 8
 python -m observer.pointing --local 30 --jobs 8
 ```
 
-Tables and numbers in the text:
+Tables and numbers in the text, each printed and stored as `results/printed/<module>.txt` (the second
+`pointing_summary` as `observer.pointing_summary_local30.txt`), e.g. `python -m observer.observer_table >
+results/printed/observer.observer_table.txt`:
 
 ```
 python -m observer.observer_table      # response covariance against J_obs^-1 by region
@@ -201,6 +206,9 @@ The register of the numbers in the paper, each with the stored result it comes f
 | `pointing.npy`, `pointing_local30.npy` | Per-listener contrasts and predicted covariances at each target |
 | `field_cv_*.npz` | Cross-validation of the DTF field |
 | `paper_numbers.csv` | Register of the numbers in the paper and the stored results they come from |
+| `printed/` | Printed outputs of the scripts that report numbers in the text |
+| `itd_interpolation.json` | Change of the ITD from interpolating the cross-correlation peak, in JND units |
+| `level_step_zilany.json` | Derivative of the nerve response with respect to level at steps of 0.1 and 1 dB |
 | `embedding_*.npz` | Embeddings of the cue metric for the figure |
 | `*_summary.json`, `stage1_sh_maps.json`, `stage3_sh_maps.npz`, `stage2_heads.json`, `stage2_heads_verhulst.json` | Summaries quoted in the paper |
 

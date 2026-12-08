@@ -1,0 +1,5 @@
+heads 34; observer off-plane 15.6% (pooled over heads), listeners 15.3%
+ten horizontal: observer 13.9%, listeners 14.1%
+per direction observer: {0: np.float64(10.2), 30: np.float64(7.7), 60: np.float64(18.7), 120: np.float64(20.8), 150: np.float64(5.0), 180: np.float64(20.5), 210: np.float64(5.8), 240: np.float64(21.3), 300: np.float64(19.2), 330: np.float64(9.4)}
+per direction listeners: {0: np.float64(9.8), 30: np.float64(14.4), 60: np.float64(41.4), 120: np.float64(9.8), 150: np.float64(3.4), 180: np.float64(15.5), 210: np.float64(3.4), 240: np.float64(12.1), 300: np.float64(21.8), 330: np.float64(9.8)}
+Spearman across directions 0.52 (p 0.126), across listeners 0.57 (p 4.7e-04)

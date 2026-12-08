@@ -101,7 +101,7 @@ def main():
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--out")
     a = ap.parse_args()
-    subjects = hr.HEADS_12 if a.heads == "12" else hr.SUBJECTS
+    subjects = hr.HEADS_12 if a.heads == "12" else hr.subjects()
     jobs = [(s, a.folds, tuple(a.orders), tuple(a.lams)) for s in subjects]
     res = sorted(parallel.imap(head, jobs, a.workers, ordered=False), key=lambda x: x[0])
     out = paths.results(a.out or f"field_cv_{a.folds}.npz")

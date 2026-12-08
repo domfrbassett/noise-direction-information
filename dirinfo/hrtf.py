@@ -14,12 +14,17 @@ from . import paths
 FS = 48000.0
 NFFT = 4096
 EXCLUDED = frozenset({203})  # corrupted SONICOM measurement
-SUBJECTS = tuple(s for s in range(1, 203) if s not in EXCLUDED)
 # Heads used to choose the field damping
 HEADS_12 = (1, 15, 31, 50, 65, 86, 103, 120, 135, 154, 171, 189)
 # Listeners of the localisation dataset
 LISTENERS_34 = (1, 3, 5, 6, 15, 19, 20, 31, 43, 107, 124, 155, 172, 181, 204, 213, 224, 225, 228, 238, 239, 243,
                 244, 247, 250, 259, 261, 271, 330, 347, 348, 349, 350, 351)
+
+
+def subjects() -> tuple[int, ...]:
+    """SONICOM subjects whose SOFA file is under SONICOM_DIR, without the excluded ones."""
+    found = {int(p.name[1:5]) for p in paths.SONICOM.rglob("P*_FreeFieldCompMinPhase_48kHz.sofa")}
+    return tuple(sorted(found - EXCLUDED))
 
 
 def sofa_path(sid: int) -> Path:
