@@ -1,0 +1,7 @@
+directions 3260
+median ratio to J^-1 along its axes: full covariance narrow 2.24 wide 1.70 | core (MCD, 75%) narrow 1.31 wide 0.41
+fraction below 1: full narrow 0.04 wide 0.24 | core narrow 0.20 wide 0.80
+front  full 1.34 / 1.97  core 1.07 / 0.25
+side   full 3.29 / 1.17  core 1.51 / 0.30
+rear   full 1.35 / 1.44  core 1.14 / 0.38
+el 45  full 2.31 / 1.75  core 1.48 / 0.69

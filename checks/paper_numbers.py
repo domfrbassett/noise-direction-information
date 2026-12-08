@@ -506,8 +506,8 @@ def more(add):
     add("2.7", "1.23 against 1.19", "1.23", grab(ns, r"observer_global_only[^\n]*\n[^\n]*\n\s+map: C/J\^-1 min eig median ([\d.]+)"), "printed/observer.noise_scale, global only, MAP")
     add("2.7", "1.23 against 1.19", "1.19", grab(ns, r"observer patch[^\n]*\n[^\n]*\n\s+map: C/J\^-1 min eig median ([\d.]+)"), "printed/observer.noise_scale, observer, MAP")
     cc = printed("observer.core_covariance")
-    add("3.5", "of 0.25 times", "0.25", grab(cc, r"front[^\n]*?core[^\n]*?long ([\d.]+)"), "printed/observer.core_covariance, front, longer axis")
-    add("3.5", "(median 0.41 over all directions)", "0.41", grab(cc, r"all[^\n]*?core[^\n]*?long ([\d.]+)"), "printed/observer.core_covariance, all, longer axis")
+    add("3.5", "of 0.25 times", "0.25", grab(cc, r"\nfront\s+full [\d.]+ / [\d.]+\s+core [\d.]+ / ([\d.]+)"), "printed/observer.core_covariance, front, longer axis")
+    add("3.5", "(median 0.41 over all directions)", "0.41", grab(cc, r"core \(MCD, 75%\) narrow [\d.]+ wide ([\d.]+)"), "printed/observer.core_covariance, all, longer axis")
 
     ps, pl, pt = printed("observer.pointing_summary"), printed("observer.pointing_summary_local30"), printed("observer.pointing_targets")
     J_ = lambda s: json.loads(s[s.index("{"):s.rindex("}") + 1]) if s else {}
