@@ -4,9 +4,8 @@ function out = check_heinz2001(amt_root, outfile)
 %   from 125 Hz (the model's lower limit; 100 Hz in Heinz et al.) to 10 kHz uniform on the human cochlear map
 %   (Greenwood, 1990), 12,200 fibres shared equally, 7 spikes/s added to every rate, window from onset to 25 ms
 %   after offset, 100-kHz sampling. JNDs at d' = 1 from all-information (r(t)) and rate-place (mean rate) Fisher
-%   information. Frequency: 40 dB SPL, 200 ms, tones at model CFs. Level: 970 Hz, 500 ms, 20 to 40 dB SPL; at higher
-%   levels the rates of channels tuned far below the tone change in steps with level. 20-ms ramps. Central
-%   differences of 0.1 Hz and 0.01 dB.
+%   information. Frequency: 40 dB SPL, 200 ms, tones at model CFs. Level: 970 Hz, 500 ms, 20 to 40 dB SPL. 20-ms
+%   ramps. Central differences of 0.1 Hz and 0.01 dB.
 
 if ~isempty(amt_root)
     addpath(fullfile(amt_root, 'modelstages'), fullfile(amt_root, 'mex'));

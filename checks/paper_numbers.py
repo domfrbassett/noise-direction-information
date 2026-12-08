@@ -166,6 +166,14 @@ def entries():
                     ("0.32", rnd["bary"][0], "0.32~dB"), ("2.01", rnd["bary"][1], "2.01~dB"), ("2.7", rnd["bary"][2], "2.7~\\textmu s"),
                     ("0.29", rnd[1e-4][0], "(0.29~dB"), ("2.02", rnd[1e-4][1], "2.02~dB and 1.8"), ("1.8", rnd[1e-4][2], "1.8~\\textmu s)")):
         add("2.2", t, p, v, "field_cv_random_high.npz, order 35")
+    z = np.load(R / "field_cv_ring.npz")
+    el_ = np.round(np.degrees(np.arcsin(np.clip(z["r"][:, 2], -1, 1))))
+    m_ = (el_ >= -30) & (el_ <= 60)
+    io_, il_ = list(z["orders"]).index(35), int(np.argmin(np.abs(np.log(z["lams"] / 1e-4))))
+    for p, v, t in (("1.21", np.nanmedian(z["e_mag"][:, io_, il_][:, m_]), "$10^{-4}$: 1.21~dB"),
+                    ("3.01", np.nanpercentile(z["e_mag"][:, io_, il_][:, m_], 95), "3.01~dB and 11.1"),
+                    ("11.1", 1e6 * np.nanmedian(z["e_itd"][:, io_, il_][:, m_]), "11.1~\\textmu s).")):
+        add("2.2", t, p, v, "field_cv_ring.npz, order 35, lambda 1e-4")
     o, cv, exel, ex90, qel = order_sweep()
     for order, p in ((6, "1.48"), (20, "0.96"), (30, "1.07"), (44, "0.99")):
         add("2.1", p, p, cv[o.index(order)], f"order_sweep, median cv_rms, order {order}")
@@ -412,6 +420,11 @@ def more(add):
         add("3.3", f"{fr}~$d'$", fr, mer(0) + mer(180), src + ", front and rear meridians")
         add("3.3", f"{m90}~$d'$", m90, mer(90), src + ", meridian through 90 deg")
         add("3.3", f"{area}~$d'^2$", area, A, src + ", area (Simpson in elevation)")
+        if kind == "cues125":
+            add("3.3", "lengthens by\n27\\%", "27", 100 * (np.sqrt(J[:, i0, 0, 0]).sum() * np.diff(a).mean() / hor0 - 1), "horizontal plane, 1.25 dB against fitted")
+            add("3.3", "grows by 42\\%", "42", 100 * (mer(90) / m900 - 1), "90 deg meridian, 1.25 dB against fitted")
+        else:
+            hor0, m900 = np.sqrt(J[:, i0, 0, 0]).sum() * np.diff(a).mean(), mer(90)
         add("3.3", f"about {discs}", discs, round(A / np.pi, -1 if kind == "cues" else -2), "area / pi, to two significant figures")
         if kind == "cues":
             add("3.3", "radius $3.3^\\circ$", "3.3", np.degrees(np.sqrt(band / (A / np.pi) / np.pi)), "solid angle per disc")
@@ -579,7 +592,97 @@ def more(add):
             rise += [100 * (threshold(schur(J), UN[a]) / threshold(J[:2, :2], UN[a]) - 1) for a in axes]
     add("2.4", "a median of 0.2\\%", "0.2", np.median(rise), "spectra_nder40, threshold with level removed / with level known")
     add("2.4", "at most 2.4\\%", "2.4", max(rise), "the same, max")
-    add("2.4", "by at most 0.4\\%", "0.4", 2 * st.get("spectra", {}).get("shape", np.nan) * max(rise), "2 x shape difference x largest rise")
+
+    pars = {"sigma_motor": np.array([float(r["sigma_motor"]) for r in csv.DictReader(open(R / "listener_fits.csv"))])}
+    zs, vs = js("stage2_heads.json")["summary"], js("stage2_heads_verhulst.json")["summary"]
+
+    # 120 against 40 derivative tokens (results/stage2_sh/spectra_nder120/)
+    ch, sh40, sh120 = [], [], []
+    for sid in (1, 15):
+        res_ = {}
+        for src in ("spectra_nder40", "spectra_nder120"):
+            z = io.loadmat(R / "stage2_sh" / src / f"{sid:04d}_01.mat")
+            J = schur(rate_code(z, "both") + z["Jx_both_all"].sum(0))
+            tot = np.diag(z["Jx_both_all"].sum(0))[:2]
+            same = np.diag((z["J1_both_all"] + z["J2_both_all"]).sum(0))[:2] / 2
+            res_[src] = (np.array([threshold(J, UN[a_]) for a_ in ("az", "el")]), 100 * (same / tot - 1))
+        ch.append(100 * np.abs(res_["spectra_nder120"][0] / res_["spectra_nder40"][0] - 1))
+        sh40.append(res_["spectra_nder40"][1]); sh120.append(res_["spectra_nder120"][1])
+    ch, sh40, sh120 = np.array(ch), np.array(sh40), np.array(sh120)
+    add("2.4", "by at most\n0.4\\% in azimuth", "0.4", ch[:, 0].max(), "spectra_nder120 against spectra_nder40, P0001 and P0015, front")
+    add("2.4", "and 0.5\\% in elevation, while", "0.5", ch[:, 1].max(), "the same, elevation")
+    add("2.4", "falls from 10\\% to 3\\% in azimuth", "10", sh40[:, 0].max(), "same-half excess, 40 tokens, azimuth, max over the two heads")
+    add("2.4", "falls from 10\\% to 3\\% in azimuth", "3", sh120[:, 0].max(), "the same, 120 tokens")
+    add("2.4", "40--53\\% to 13--17\\%", "40", sh40[:, 1].min(), "same-half excess, 40 tokens, elevation, min")
+    add("2.4", "40--53\\% to 13--17\\%", "53", sh40[:, 1].max(), "the same, max")
+    add("2.4", "40--53\\% to 13--17\\%", "13", sh120[:, 1].min(), "the same, 120 tokens, min")
+    add("2.4", "40--53\\% to 13--17\\%", "17", sh120[:, 1].max(), "the same, 120 tokens, max")
+    from scipy.stats import norm
+    add("2.5", "about 18.5~\\textmu s", "18.5", 0.569 * 32.5, "sigma_ITD x tau_0")
+    add("2.6", "divided by 1.16", "1.16", np.sqrt(2) * norm.ppf(0.794), "sqrt(2) z(0.794)")
+    add("2.6", "divided by 0.77", "0.77", np.sqrt(2) * norm.ppf(0.707), "sqrt(2) z(0.707)")
+    add("3.3", "$p<0.001$", "0.001", 0.001 if grab(printed("observer.quadrant_errors"), r"listeners [\d.]+ \(p ([\de.+-]+)\)") < 0.001 else np.nan, "printed/observer.quadrant_errors, p below 0.001")
+
+    # observer cue field in front (results/exact_contours/)
+    eq, ee, ar = [], [], []
+    for f in sorted((R / "exact_contours").glob("P*.npz")):
+        z = np.load(f)
+        azel, ang = z["azel"], np.degrees(z["ang"])
+        front = (azel[:, 1] == 0) & (np.abs(((azel[:, 0] + 180) % 360) - 180) <= 30)
+        ia = [int(np.argmin(np.abs(ang - x))) for x in (0, 180)]
+        ie = [int(np.argmin(np.abs(ang - x))) for x in (90, 270)]
+        for i in np.where(front)[0]:
+            eq.append(np.mean(z["quad"][i, ie])); ee.append(np.mean(z["exact"][i, ie]))
+            ar.append(np.mean(z["exact"][i, ia]) / np.mean(z["quad"][i, ia]))
+    add("3.3", "is $7.2^\\circ$ from", "7.2", np.median(eq), "exact_contours, elevation in front, from J_obs")
+    add("3.3", "$4.3^\\circ$ from the exact contour", "4.3", np.median(ee), "exact_contours, elevation in front, exact")
+    add("3.3", "(median ratio 1.00)", "1.00", np.median(ar), "exact_contours, azimuth in front, exact / J_obs")
+
+    # motor scatter after the selection of local responses (listener_fits.csv, dirinfo.observer)
+    from dirinfo import observer as ob
+    from dirinfo.pge import sigma_to_kappa
+    rng = np.random.default_rng(1)
+    t0 = ob.unit(np.array([0.0]), np.array([0.0]))[0]
+    u1, u2 = ob.basis(t0)
+    over = []
+    for sm in pars["sigma_motor"]:
+        pp = ob.vmf_perturb(np.repeat(t0[None], 400000, 0), sigma_to_kappa(sm), rng)
+        x = ob.log_map(t0, u1, u2, pp[ob.local_mask(pp, t0, ob.LOCAL)])
+        over.append(sm ** 2 / np.var(x, 0).mean())
+    add("2.7", "by up to a factor of 2.7", "2.7", max(over), "sigma_motor^2 / per-axis variance of the local vMF samples, front target, max over listeners")
+
+    # pointing data (LOCALISATION_CSV, results/pointing.npy)
+    if paths.LOCALISATION_CSV.exists():
+        import pandas as pd
+        dd = pd.read_csv(paths.LOCALISATION_CSV)
+        mm = dd[dd.condition == "Measured"]
+        per_t = mm.groupby(["participant", "azi_target", "ele_target"]).size()
+        nt = mm.groupby("participant")[["azi_target", "ele_target"]].apply(lambda x: len(x.drop_duplicates()))
+        for p_, v in (("33", nt.min()), ("45", nt.max())):
+            add("2.7", "heard 33 to 45", p_, v, "LOCALISATION_CSV, targets per listener (Measured)")
+        for p_, v in (("3", per_t.min()), ("9", per_t.max()), ("3", per_t.median())):
+            add("2.7", "giving 3 to 9 responses per target (median 3)", p_, v, "LOCALISATION_CSV, responses per target")
+    else:
+        for p_ in ("33", "45", "3", "9", "3"):
+            add("2.7", "heard 33 to 45", p_, np.nan, "LOCALISATION_CSV not found")
+    from observer.pointing_summary import MIN_LOCAL, REPS
+    low = [(r["sid"], r["targets"][i][1]) for r in np.load(R / "pointing.npy", allow_pickle=True)
+           for i in range(len(r["targets"])) if r["frac_sim_motor"][i] * REPS < MIN_LOCAL]
+    add("2.7", "At 6 targets of 6 listeners", "6", len({s_ for s_, _ in low}), "pointing.npy, listeners with a target below MIN_LOCAL")
+    add("2.7", "all at $90^\\circ$ elevation", "90", min(e_ for _, e_ in low), "the same, lowest elevation of those targets")
+
+    # the two nerve models and the loss factors
+    rz = [vs[k]["rate_and_timing"]["median"] / zs[k]["rate_and_timing"]["median"] for k in ("front_az", "front_el", "side_az")]
+    add("abstract", "within 25\\% of these", "25", 100 * max(abs(x - 1) for x in rz), "Verhulst / Zilany medians, largest departure from 1")
+    add("4, 5", "0.75 to 1.17 times", "0.75", min(rz), "Verhulst / Zilany medians, min")
+    add("4, 5", "0.75 to 1.17 times", "1.17", max(rz), "the same, max")
+    sig1 = lambda x: float(f"{x:.1g}")
+    ez = [zs[k]["rate_and_timing_over_stage1"]["information_ratio_median"] for k in ("front_az", "front_el", "side_az")]
+    ev = [vs[k]["rate_and_timing_over_stage1"]["information_ratio_median"] for k in ("front_az", "front_el", "side_az")]
+    add("4", "a factor of 1000 to 3000", "1000", sig1(1 / max(ez)), "1 / largest Zilany efficiency, one significant figure")
+    add("4", "a factor of 1000 to 3000", "3000", sig1(1 / min(ez)), "1 / smallest Zilany efficiency")
+    add("4", "or 700 to 4000", "700", sig1(1 / max(ev)), "1 / largest Verhulst efficiency")
+    add("4", "or 700 to 4000", "4000", sig1(1 / min(ev)), "1 / smallest Verhulst efficiency")
 
 
 def table_rows(tex):

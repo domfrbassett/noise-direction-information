@@ -40,6 +40,9 @@ location,text,printed,stored,source,in_paper,rounds_to_printed
 2.2,(0.29~dB,0.29,0.294531,"field_cv_random_high.npz, order 35",True,True
 2.2,2.02~dB and 1.8,2.02,2.02494,"field_cv_random_high.npz, order 35",True,True
 2.2,1.8~\textmu s),1.8,1.78209,"field_cv_random_high.npz, order 35",True,True
+2.2,$10^{-4}$: 1.21~dB,1.21,1.21381,"field_cv_ring.npz, order 35, lambda 1e-4",True,True
+2.2,3.01~dB and 11.1,3.01,3.01493,"field_cv_ring.npz, order 35, lambda 1e-4",True,True
+2.2,11.1~\textmu s).,11.1,11.0645,"field_cv_ring.npz, order 35, lambda 1e-4",True,True
 2.1,1.48,1.48,1.48137,"order_sweep, median cv_rms, order 6",True,True
 2.1,0.96,0.96,0.95562,"order_sweep, median cv_rms, order 20",True,True
 2.1,1.07,1.07,1.06838,"order_sweep, median cv_rms, order 30",True,True
@@ -353,6 +356,9 @@ Fig. 7,lie 0.93 to 1.05,1.05,1.04959,"the same, max",True,True
 3.3,77~$d'$,77,76.8132,"embedding_cues125.npz J, front and rear meridians",True,True
 3.3,47~$d'$,47,47.26,"embedding_cues125.npz J, meridian through 90 deg",True,True
 3.3,6289~$d'^2$,6289,6288.74,"embedding_cues125.npz J, area (Simpson in elevation)",True,True
+3.3,"lengthens by
+27\%",27,27.1989,"horizontal plane, 1.25 dB against fitted",True,True
+3.3,grows by 42\%,42,41.6787,"90 deg meridian, 1.25 dB against fitted",True,True
 3.3,about 2000,2000,2000,"area / pi, to two significant figures",True,True
 Fig. 7,lie 0.93 to 1.05,0.93,0.929631,"embedding_cues125_fine.npz, drawn geodesic circles, min distance",True,True
 Fig. 7,lie 0.93 to 1.05,1.05,1.05117,"the same, max",True,True
@@ -540,4 +546,34 @@ targets",10,10,the same,True,True
 2.4,those of the counts by 0.5\%,0.5,0.468061,level_step_zilany.json step_01_1 counts rel,True,True
 2.4,a median of 0.2\%,0.2,0.163782,"spectra_nder40, threshold with level removed / with level known",True,True
 2.4,at most 2.4\%,2.4,2.44419,"the same, max",True,True
-2.4,by at most 0.4\%,0.4,0.436012,2 x shape difference x largest rise,True,True
+2.4,"by at most
+0.4\% in azimuth",0.4,0.413647,"spectra_nder120 against spectra_nder40, P0001 and P0015, front",True,True
+2.4,"and 0.5\% in elevation, while",0.5,0.515878,"the same, elevation",True,True
+2.4,falls from 10\% to 3\% in azimuth,10,10.257,"same-half excess, 40 tokens, azimuth, max over the two heads",True,True
+2.4,falls from 10\% to 3\% in azimuth,3,3.43343,"the same, 120 tokens",True,True
+2.4,40--53\% to 13--17\%,40,39.9738,"same-half excess, 40 tokens, elevation, min",True,True
+2.4,40--53\% to 13--17\%,53,53.2541,"the same, max",True,True
+2.4,40--53\% to 13--17\%,13,12.9339,"the same, 120 tokens, min",True,True
+2.4,40--53\% to 13--17\%,17,17.0537,"the same, 120 tokens, max",True,True
+2.5,about 18.5~\textmu s,18.5,18.4925,sigma_ITD x tau_0,True,True
+2.6,divided by 1.16,1.16,1.16019,sqrt(2) z(0.794),True,True
+2.6,divided by 0.77,0.77,0.77024,sqrt(2) z(0.707),True,True
+3.3,$p<0.001$,0.001,0.001,"printed/observer.quadrant_errors, p below 0.001",True,True
+3.3,is $7.2^\circ$ from,7.2,7.15808,"exact_contours, elevation in front, from J_obs",True,True
+3.3,$4.3^\circ$ from the exact contour,4.3,4.34506,"exact_contours, elevation in front, exact",True,True
+3.3,(median ratio 1.00),1.00,0.997293,"exact_contours, azimuth in front, exact / J_obs",True,True
+2.7,by up to a factor of 2.7,2.7,2.70493,"sigma_motor^2 / per-axis variance of the local vMF samples, front target, max over listeners",True,True
+2.7,heard 33 to 45,33,33,"LOCALISATION_CSV, targets per listener (Measured)",True,True
+2.7,heard 33 to 45,45,45,"LOCALISATION_CSV, targets per listener (Measured)",True,True
+2.7,giving 3 to 9 responses per target (median 3),3,3,"LOCALISATION_CSV, responses per target",True,True
+2.7,giving 3 to 9 responses per target (median 3),9,9,"LOCALISATION_CSV, responses per target",True,True
+2.7,giving 3 to 9 responses per target (median 3),3,3,"LOCALISATION_CSV, responses per target",True,True
+2.7,At 6 targets of 6 listeners,6,6,"pointing.npy, listeners with a target below MIN_LOCAL",True,True
+2.7,all at $90^\circ$ elevation,90,90,"the same, lowest elevation of those targets",True,True
+abstract,within 25\% of these,25,24.5207,"Verhulst / Zilany medians, largest departure from 1",True,True
+"4, 5",0.75 to 1.17 times,0.75,0.754793,"Verhulst / Zilany medians, min",True,True
+"4, 5",0.75 to 1.17 times,1.17,1.17014,"the same, max",True,True
+4,a factor of 1000 to 3000,1000,1000,"1 / largest Zilany efficiency, one significant figure",True,True
+4,a factor of 1000 to 3000,3000,3000,1 / smallest Zilany efficiency,True,True
+4,or 700 to 4000,700,700,1 / largest Verhulst efficiency,True,True
+4,or 700 to 4000,4000,4000,1 / smallest Verhulst efficiency,True,True
